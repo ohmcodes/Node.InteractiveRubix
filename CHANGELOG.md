@@ -11,6 +11,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Hide the side panel for a bigger cube: the ◧ button in the top bar, or the P key. The app remembers the choice, and picking a tab shows the panel again.
 - README: link to the playable demo on itch.io, screenshots and a feature GIF.
 
+### Changed
+
+- Guide steps that repeat a short sequence, like `(R U R' U') ×5` in the beginner corners, now show the 4 moves once with a ×5 badge instead of all 20. Stepping with → loops the highlight through those 4 moves and shows "round 2 of 5", so there are only 4 moves to remember.
+
 ### Fixed
 
 - Phones and small tablets: the side panel is always on screen. Before, the page had to be scrolled to reach it, and almost every touch landed on the cube instead. Now the cube sits on top with the panel below it in portrait, or side by side in landscape. The panel scrolls on its own.

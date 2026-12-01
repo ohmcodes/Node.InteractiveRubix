@@ -11,10 +11,24 @@ import { getTicket, offerRanked, fmtTime } from '../libs/ui/ranked.js';
 
 const METHOD_OPTIONS = { ...Object.fromEntries(Object.entries(METHODS).map(([id, m]) => [id, m.name])), fewest: 'Fewest moves (computer solver)' };
 
+// A step whose moves repeat one short sequence (st.repeat = { start, len, times })
+// shows that sequence once with a ×times badge, and the highlight loops through
+// it each round: the learner sees 4 moves to memorize, not 20.
+function stepLayout(st) {
+  const r = st.repeat;
+  if (!r) return { shown: st.moves, at: (j) => j };
+  const end = r.start + r.len * r.times;
+  return {
+    shown: [...st.moves.slice(0, r.start + r.len), ...st.moves.slice(end)],
+    at: (j) => (j < r.start ? j : j < end ? r.start + ((j - r.start) % r.len) : j - r.len * (r.times - 1)),
+    round: (j) => (j < r.start ? 0 : j < end ? Math.floor((j - r.start) / r.len) + 1 : r.times),
+  };
+}
+
 export function renderStages(container, steps, stages, player, { onPick } = {}) {
   clear(container);
-  const stepEls = [], chipEls = [];
-  let flat = 0;
+  const stepEls = [];
+  let flat = 0, offset = 0;
   stages.forEach((stage, si) => {
     const card = h('div', { class: 'stage-card' });
     const head = h('header', {}, h('span', { class: 'num' }, si + 1), h('h3', {}, stage.name), h('span', { class: 'muted small' }, `${stage.steps.reduce((n, s) => n + s.moves.length, 0)} moves`));
@@ -22,19 +36,28 @@ export function renderStages(container, steps, stages, player, { onPick } = {}) 
     card.append(head, explain);
     stage.steps.forEach((st) => {
       const idx = flat++;
+      const lay = stepLayout(st);
+      const r = st.repeat;
       const chips = h('div', { class: 'chips' });
       const words = h('ul', { class: 'moves-words', hidden: true });
-      st.moves.forEach((tok) => {
+      const chipList = lay.shown.map((tok, k) => {
         const c = h('span', { class: 'chip', title: describeMove(tok).title }, tok);
-        chips.append(c); chipEls.push(c);
+        if (r && k === r.start) chips.append(h('span', { class: 'chip-paren' }, '('));
+        chips.append(c);
+        if (r && k === r.start + r.len - 1) chips.append(h('span', { class: 'chip-paren' }, ')'), h('span', { class: 'chip-times', title: `Do these ${r.len} moves ${r.times} times in a row` }, `×${r.times}`));
         const d = describeMove(tok);
         words.append(h('li', {}, h('b', {}, tok), `${d.arrow} ${d.title}`));
+        return c;
       });
+      const round = r ? h('span', { class: 'chip-round muted small' }) : null;
+      if (round) chips.append(round);
+      const count = r ? `${r.len} × ${r.times}` : st.moves.length;
       const el = h('div', { class: 'step', onclick: () => (onPick ? onPick(idx) : player.gotoStep(idx)) },
-        h('div', { class: 'title' }, h('span', {}, st.title), h('span', { class: 'muted small' }, st.moves.length)),
+        h('div', { class: 'title' }, h('span', {}, st.title), h('span', { class: 'muted small' }, count)),
         st.note ? h('div', { class: 'note' }, st.note) : null, chips, words);
       el._words = words;
-      card.append(el); stepEls.push({ el, stage: si, card });
+      card.append(el); stepEls.push({ el, stage: si, card, chipList, lay, round, r, offset, n: st.moves.length });
+      offset += st.moves.length;
     });
     head.addEventListener('click', () => { explain.hidden = !explain.hidden; });
     container.append(card);
@@ -48,8 +71,16 @@ export function renderStages(container, steps, stages, player, { onPick } = {}) 
       s.el._words.hidden = i !== cur;
       s.card.classList.toggle('current', s.stage === curStage);
       s.card.classList.toggle('done', s.stage < curStage);
+      // Highlight by the player's position inside this step. In a repeat, the
+      // chips reset each round and the counter says which round you're on.
+      const local = player.index - s.offset;
+      const at = local < 0 ? -1 : local >= s.n ? s.chipList.length : s.lay.at(local);
+      s.chipList.forEach((c, k) => { c.classList.toggle('done', k < at); c.classList.toggle('current', k === at); });
+      if (s.round) {
+        const k = local < 0 ? 0 : local >= s.n ? s.r.times : s.lay.round(local);
+        s.round.textContent = local >= s.n ? 'done' : local >= 0 && k > 0 ? `round ${k} of ${s.r.times}` : '';
+      }
     });
-    chipEls.forEach((c, i) => { c.classList.toggle('done', i < player.index); c.classList.toggle('current', i === player.index); });
     // Keep the current step visible inside the side panel only (never scroll
     // the page: that would hide the cube).
     const panel = container.closest('.side');

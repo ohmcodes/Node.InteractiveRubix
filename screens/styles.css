@@ -143,6 +143,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .chip { font: 600 13px ui-monospace, Consolas, monospace; padding: 3px 7px; border-radius: 6px; background: var(--bg-sunk); border: 1px solid var(--border); cursor: pointer; }
 .chip.done { opacity: .45; }
 .chip.current { background: var(--accent); color: #fff; border-color: var(--accent); }
+/* A repeated sequence: ( R U R' U' ) ×5  round 2 of 5 */
+.chip-paren { font: 600 15px ui-monospace, Consolas, monospace; color: var(--muted); align-self: center; }
+.chip-times { font: 700 13px ui-monospace, Consolas, monospace; padding: 3px 7px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); align-self: center; }
+.chip-round { align-self: center; margin-left: 4px; }
 .moves-words { margin: 6px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
 .moves-words li { display: flex; gap: 8px; }
 .moves-words b { font-family: ui-monospace, Consolas, monospace; color: var(--text); min-width: 28px; }

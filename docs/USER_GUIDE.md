@@ -52,6 +52,8 @@ On the keyboard, use the letter key for clockwise, Shift + letter for counter-cl
 
 Notes in the guides are short. The step text tells you what to do in plain words, and the chips show the moves.
 
+Some steps repeat the same few moves, like `( R U R' U' ) ×5`. Do those 4 moves 5 times in a row. As you step through, the highlight goes around the 4 moves again each time, and "round 2 of 5" shows how many times you have done them.
+
 ## Getting around the 3D cube
 
 The first time you open the app, a "How to use the cube" card shows over the cube. Close it when you have read it. To see it again, press the 🖱 button at the bottom left of the cube view.

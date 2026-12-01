@@ -27,9 +27,12 @@ export const METHODS = {
 class Plan {
   constructor(state) { this.state = state; this.stages = []; }
   stage(id, name, explain) { this.cur = { id, name, explain, steps: [] }; this.stages.push(this.cur); return this; }
-  step(title, moves, note = '') {
+  // repeat: { start, len, times } when moves[start..] is the same len-move
+  // sequence done `times` times in a row. The guide shows that sequence once
+  // with a ×times badge, so the learner memorizes 4 moves, not 20.
+  step(title, moves, note = '', repeat = null) {
     if (!moves.length) return;
-    this.cur.steps.push({ title, moves, note });
+    this.cur.steps.push(repeat ? { title, moves, note, repeat } : { title, moves, note });
     this.state = applyMoves(this.state, moves);
   }
 }
@@ -103,7 +106,7 @@ function algStage(plan, opts, label) {
     const moves = [...item.auf, ...a.tokens, ...a.fix];
     const note = [item.auf.length ? `First: ${AUF_WORD[item.auf[0]]}.` : '', a.note, a.fix.length ? `Then rotate back with ${a.fix.join(' ')}.` : '']
       .filter(Boolean).join(' ');
-    plan.step(a.name, moves, note);
+    plan.step(a.name, moves, note, a.times > 1 ? { start: item.auf.length, len: a.unit.length, times: a.times } : null);
   }
 }
 
@@ -139,7 +142,7 @@ function beginnerCorners(plan) {
   for (let side = 0; side < 4; side++) {
     for (let n = 1; n <= 5; n++) {
       const t = yVariant(trigger, side);
-      algs.push({ name: `(${t.join(' ')}) ×${n}`, tokens: repeated(t, n), fix: [], full: repeated(t, n), note: side ? 'Same trigger, done at another slot.' : '' });
+      algs.push({ name: n > 1 ? `(${t.join(' ')}) ×${n}` : t.join(' '), tokens: repeated(t, n), unit: t, times: n, fix: [], full: repeated(t, n), note: side ? 'Same trigger, done at another slot.' : '' });
     }
   }
   while (countSolved(plan.state, D_CORNERS) < 4) {
@@ -190,7 +193,7 @@ function beginnerLastLayer(plan) {
 
   plan.stage('corner-twist', 'Twist the corners', 'Hold a twisted corner at front-right-top. Repeat R\' D\' R D until yellow faces up, then turn only U to bring the next twisted corner there. The bottom fixes itself at the end.');
   const tw = base[6].tokens;
-  const twist = [2, 4].map((n) => ({ name: `(R' D' R D) ×${n}`, tokens: repeated(tw, n), fix: [], full: repeated(tw, n), note: n === 2 ? 'Yellow was on the right side.' : 'Yellow was on the front side.' }));
+  const twist = [2, 4].map((n) => ({ name: `(R' D' R D) ×${n}`, tokens: repeated(tw, n), unit: tw, times: n, fix: [], full: repeated(tw, n), note: n === 2 ? 'Yellow was on the right side.' : 'Yellow was on the front side.' }));
   algStage(plan, { algs: twist, maxAlgs: 4, goal: isHome }, 'corner twist');
 }
 
@@ -330,7 +333,11 @@ export function planSolve(state, method = 'beginner') {
   }
   if (!isHome(plan.state)) throw new Error('Planner finished without solving the cube');
   const stages = plan.stages.filter((s) => s.steps.length);
-  stages.forEach((s) => s.steps.forEach((st) => { st.moves = simplifyMoves(st.moves); }));
+  stages.forEach((s) => s.steps.forEach((st) => {
+    const n = st.moves.length;
+    st.moves = simplifyMoves(st.moves);
+    if (st.moves.length !== n) delete st.repeat; // moves merged: no longer a clean loop
+  }));
   return { method, stages, moveCount: stages.reduce((n, s) => n + s.steps.reduce((m, st) => m + st.moves.length, 0), 0) };
 }
 

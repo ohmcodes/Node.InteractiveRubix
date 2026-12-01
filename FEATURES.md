@@ -24,6 +24,7 @@ This list describes what the app does today (version 0.4.0).
 ## Learn: guides per method
 
 - Pick a method and press "Guide me from here". The guide starts from the cube's current state.
+- Repeated triggers show once with a ×N badge and a "round k of N" counter, e.g. `(R U R' U') ×5` is 4 chips, not 20.
 - Methods: Beginner (layer by layer), CFOP 2-look, CFOP (full OLL and PLL), Roux, ZZ, and Fewest moves (computer).
 - The guide is split into stages. Each stage has short steps. Each step lists its moves and a note.
 - Each move has a plain-words description and an arrow.

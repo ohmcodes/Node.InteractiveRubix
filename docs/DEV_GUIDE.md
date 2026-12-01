@@ -224,6 +224,12 @@ Two rules keep the stages honest:
 
 At the end, `planSolve` checks that the planned cube is solved. If not, it throws. It also simplifies each step's moves with `simplifyMoves`, so the chips the user sees are short.
 
+### Repeated sequences
+
+Some beginner steps are one trigger done several times: `(R U R' U') ×5` for a white corner, `(R' D' R D) ×2/×4` to twist a corner. The algorithm objects carry `unit` (the 4 moves) and `times`, and `algStage` passes `repeat: { start, len, times }` to `plan.step`: `start` is where the loop begins (after a top-layer turn, if any). The step's `moves` stay the full, expanded list, because the player and the "Do it myself" check walk through every real move.
+
+Only the display changes: `renderStages` in `screens/learn.js` (`stepLayout`) shows the unit once with a ×N badge, maps each real move index to its chip (`start + (j - start) % len`), and shows "round k of N". Showing 20 chips made learners think they had 20 moves to memorize. If `simplifyMoves` ever merges moves in such a step, `planSolve` drops `repeat`, and the step falls back to plain chips.
+
 The planner is pure: the same state and method always give the same plan. The `scramble.js` PRNG is seeded in the tests, so random tests are repeatable.
 
 ## 8. The worker

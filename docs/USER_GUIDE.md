@@ -52,7 +52,7 @@ On the keyboard, use the letter key for clockwise, Shift + letter for counter-cl
 
 Notes in the guides are short. The step text tells you what to do in plain words, and the chips show the moves.
 
-Each step has a small 🔁 button. Press it to play just that step over and over, to drill one set of moves. Press 🔁 in the player bar to stop.
+Each step has a small 🔁 button. Press it to play just that step over and over, to drill one set of moves. Press 🔁 in the player bar to stop. While a step loops, ⏭ / ⏩ (or →) loops the next step and ⏮ (or ←) the previous one; clicking a step loops that step.
 
 Some steps repeat the same few moves, like `( R U R' U' ) ×5`. Do those 4 moves 5 times in a row. As you step through, the highlight goes around the 4 moves again each time, and "round 2 of 5" shows how many times you have done them.
 

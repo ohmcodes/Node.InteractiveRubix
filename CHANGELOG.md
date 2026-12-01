@@ -22,6 +22,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Looping a step: ⏭, ⏩ and ⏮ (and the arrow keys) now move the loop to the next or previous step and keep looping, instead of stopping it. Clicking another step while looping loops that step.
+- Looping a step: the side panel no longer flicks to the next step and back at the end of every round.
+
 - Player bar: the move counter ("0 / 0") no longer overlaps the Turn speed label on narrow screens.
 
 - Phones and small tablets: the side panel is always on screen. Before, the page had to be scrolled to reach it, and almost every touch landed on the cube instead. Now the cube sits on top with the panel below it in portrait, or side by side in landscape. The panel scrolls on its own.

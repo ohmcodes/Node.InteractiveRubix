@@ -23,7 +23,13 @@ export class Player {
 
   get loaded() { return this.moves.length > 0; }
   get done() { return this.index >= this.moves.length; }
-  get currentStep() { return this.moves[Math.min(this.index, this.moves.length - 1)]?.step ?? -1; }
+  get currentStep() {
+    // At the end of a looping round the index already points at the next
+    // step's first move. Keep showing the looping step, or the side panel
+    // flicks to the next step and back every round.
+    const i = this.loopEnd != null && this.index === this.loopEnd && this.index > 0 ? this.index - 1 : this.index;
+    return this.moves[Math.min(i, this.moves.length - 1)]?.step ?? -1;
+  }
 
   /** @param {{start:Uint8Array, steps:{title:string, moves:string[]}[], title?:string}} p */
   load({ start, steps, title = '' }) {
@@ -57,7 +63,8 @@ export class Player {
   /** [from, to) move indexes Loop repeats: the current step, stage, or everything. */
   loopRange() {
     const n = this.moves.length;
-    const at = Math.min(this.index, n - 1);
+    // Between rounds the index sits on the next step's first move: count it as the looping one.
+    const at = Math.min(this.loopEnd != null && this.index === this.loopEnd && this.index > 0 ? this.index - 1 : this.index, n - 1);
     const key = this.loopScope === 'step' ? (i) => this.moves[i].step
       : this.loopScope === 'stage' ? (i) => this.steps[this.moves[i].step]?.stage : null;
     if (!key || at < 0 || key(at) === undefined) return [0, n];
@@ -68,6 +75,25 @@ export class Player {
     return [a, b];
   }
 
+  /** True while Loop is repeating one step or stage (not the whole solve). */
+  get loopingPart() { return this.playing && this.loop && this.loopScope !== 'all'; }
+
+  /**
+   * While a step (or stage) loops, ⏮ ⏭ ⏩ move the loop to the previous or next
+   * step and keep looping there, instead of stopping it.
+   */
+  skipLoop(dir) {
+    const [from, to] = this.loopRange();
+    let target = to;
+    if (dir < 0) {
+      if (from === 0) target = 0;
+      else { const keep = this.index; this.index = from - 1; target = this.loopRange()[0]; this.index = keep; }
+    }
+    if (target >= this.moves.length) target = from; // last one: keep looping it
+    this.goto(target);
+    this.play();
+  }
+
   /** Loop one step: jump to its start and play it over and over. */
   loopStep(step) {
     this.loopScope = 'step'; this.loop = true;
@@ -75,7 +101,7 @@ export class Player {
     this.play();
   }
 
-  stop() { this.playing = false; this.partial = 0; this.token++; }
+  stop() { this.loopEnd = null; this.playing = false; this.partial = 0; this.token++; }
 
   async play() {
     if (!this.loaded || this.playing) return;
@@ -86,8 +112,10 @@ export class Player {
     this.playing = true;
     const my = ++this.token;
     const [from, to] = this.loopRange();
+    this.loopEnd = this.loop ? to : null;
     this.emit();
     while (this.playing && my === this.token) {
+      this.loopEnd = this.loop ? to : null; // Loop can be turned on/off mid-play
       if (this.done || (this.loop && this.index >= to)) {
         if (!this.loop) break;
         await wait(900);
@@ -106,13 +134,14 @@ export class Player {
       this.emit();
       if (!this.done && this.gap > 0) { await wait(this.gap); if (my !== this.token) return; }
     }
-    if (my === this.token) { this.playing = false; this.emit(); }
+    if (my === this.token) { this.playing = false; this.loopEnd = null; this.emit(); }
   }
 
   pause() { this.stop(); this.emit(); }
   toggle() { this.playing ? this.pause() : this.play(); }
 
   async next() {
+    if (this.loopingPart) return this.skipLoop(1);
     this.pause();
     await this.ctrl.whenIdle();
     if (this.done) return;
@@ -125,6 +154,7 @@ export class Player {
   }
 
   async prev() {
+    if (this.loopingPart) return this.skipLoop(-1);
     this.pause();
     await this.ctrl.whenIdle();
     if (this.index === 0) return;
@@ -137,6 +167,7 @@ export class Player {
 
   /** Play exactly the rest of the current step. */
   async nextStep() {
+    if (this.loopingPart) return this.skipLoop(1);
     this.pause();
     await this.ctrl.whenIdle();
     if (this.done) return;
@@ -163,8 +194,11 @@ export class Player {
   }
 
   gotoStep(step) {
+    const looping = this.loopingPart;
     const i = this.moves.findIndex((m) => m.step === step);
-    if (i >= 0) this.goto(i);
+    if (i < 0) return;
+    this.goto(i);
+    if (looping) this.play(); // picked another step while looping: loop that one
   }
 }
 

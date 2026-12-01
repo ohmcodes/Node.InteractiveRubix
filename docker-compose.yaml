@@ -7,10 +7,10 @@ services:
     container_name: rubixinteractive-app
     image: rubixinteractive-app:latest
     build:
-      context: ..
-      dockerfile: deploy/Dockerfile
+      context: .
+      dockerfile: Dockerfile
     env_file:
-      - path: ../.env
+      - path: ./.env
         required: false
     environment:
       PORT: 3017

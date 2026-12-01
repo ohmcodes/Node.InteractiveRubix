@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- `Dockerfile` and `docker-compose.yaml` moved from `deploy/` to the repo root for git-deploy. The compose file now builds from `.` and reads the root `.env`, so `RUBIX_PORT` in `.env` works.
+
 ### Added
 
 - Hide the side panel for a bigger cube: the ◧ button in the top bar, or the P key. The app remembers the choice, and picking a tab shows the panel again.

@@ -96,15 +96,15 @@ Ranked times are checked on the server. The server gives each ranked run a signe
 ## Docker
 
 ```bash
-docker compose -f deploy/docker-compose.yaml up -d --build
+docker compose up -d --build
 ```
 
-The app listens on port 3000 inside the container. The host port comes from `RUBIX_PORT`. Compose reads that value from the folder that holds the compose file (`deploy/`), so put `RUBIX_PORT` in `deploy/.env` or export it in your shell. Otherwise the host port stays at 3000.
+`Dockerfile` and `docker-compose.yaml` sit at the repo root. The app listens on port 3017 inside the container. The host port comes from `RUBIX_PORT` in the root `.env` (default 3017).
 
 The database lives in the named volume `rubixinteractive_data`, mounted at `/app/data`. Stop the stack with:
 
 ```bash
-docker compose -f deploy/docker-compose.yaml down
+docker compose down
 ```
 
 The container name is `rubixinteractive-app`. The project name is `rubixinteractive`.
@@ -132,7 +132,6 @@ This writes `itch/build/` and `itch/rubix-interactive-itch.zip`. Upload the zip 
 | `routes/` | Express routers. `routes/index.js` builds the app without listening |
 | `functions/` | Server logic: config, database, validation, rate limiting |
 | `test/` | `node --test` suites |
-| `deploy/` | Dockerfile and docker-compose file |
 | `itch/` | itch.io build: settings, zip script and its README. Not part of the Docker image |
 | `docs/` | Developer and user documentation |
 | `public/` | Vite build output (git-ignored) |

@@ -438,16 +438,16 @@ File: `functions/config.js`. Every setting comes from an environment variable. D
 
 `server.js` loads `.env` with `process.loadEnvFile` before it imports the config. The config module reads `process.env` when it is first imported. So the order matters: never import the config before loading `.env`.
 
-Rule from `CLAUDE.md`: `.env.example`, `deploy/Dockerfile` and `deploy/docker-compose.yaml` must match `functions/config.js`. If you add a setting, add it to all of them.
+Rule from `CLAUDE.md`: `.env.example`, `Dockerfile` and `docker-compose.yaml` must match `functions/config.js`. If you add a setting, add it to all of them.
 
 ## 14. Docker
 
-Files: `deploy/Dockerfile`, `deploy/docker-compose.yaml`.
+Files: `Dockerfile`, `docker-compose.yaml`, both at the repo root. They live there (not in a `deploy/` folder) because the git-deploy automation runs `docker compose` from the repo root, so the build context is `.` and Compose reads the root `.env`.
 
 - **Build stage** (`node:24-slim`): install with `npm ci`, copy the source, run `npm run build`, then `npm prune --omit=dev` so Vite is left out of the runtime.
 - **Runtime stage** (`node:24-slim`): copies only what the server needs: `node_modules`, `public`, `package.json`, `server.js`, `routes`, `functions`, `libs`. It runs as the `node` user, not root. `/app/data` is owned by `node` so the volume can be written.
 - **Health check**: calls `/api/health` with `fetch`, using the `PORT` environment variable.
-- **Compose**: the project is named `rubixinteractive`. The container is `rubixinteractive-app`. The named volume is `rubixinteractive_data`, mounted at `/app/data`. The host port is `${RUBIX_PORT:-3000}`.
+- **Compose**: the project is named `rubixinteractive`. The container is `rubixinteractive-app`. The named volume is `rubixinteractive_data`, mounted at `/app/data`. The host port is `${RUBIX_PORT:-3017}`.
 
 ### Naming rule
 
@@ -473,13 +473,12 @@ Gaps are listed in section 16.
 
 These are facts about the current code. Each one is either a bug or a decision that should be made on purpose.
 
-1. **`RUBIX_PORT` may not reach Compose.** Compose reads `.env` from the project directory. With `-f deploy/docker-compose.yaml` that is `deploy/`, not the root. The README tells you to use `deploy/.env` or export the variable. Fix: pass `--project-directory .`, or move the variable into a file in `deploy/`.
-2. **`test/algs.test.js` covers four sets, not six.** It tests `oll2`, `pll2`, `oll` and `pll`. It does not test `beginner` or `f2l`, although `CLAUDE.md` says every algorithm must pass it. Fix: add those set ids to the loop after checking that the goal makes sense for them.
-3. **`yVariant` maps face letters only.** See section 6.
-4. **Users can rate their own solves, and nothing stops duplicate submissions.** This is intended for now. Accounts exist now, so decide the rule.
-5. **Search budget errors reach the user as text.** `search budget exceeded` appears in the Learn screen's toast. The planner does not retry. Consider a smaller maximum depth or a clearer message.
-6. **The `warm` worker message is unused.** See section 8.
-7. **The category and segment limits are written twice.** `ALG_CATEGORIES` in `screens/community.js` duplicates the list in `functions/validate.js`. `MAX_SEGMENTS` in `screens/build.js` duplicates the one in `functions/validate.js`. Keep each pair in sync by hand. If the server gets a category the client does not know, it stores `other` and the label is wrong without an error. A test that compares the two lists would catch this.
+1. **`test/algs.test.js` covers four sets, not six.** It tests `oll2`, `pll2`, `oll` and `pll`. It does not test `beginner` or `f2l`, although `CLAUDE.md` says every algorithm must pass it. Fix: add those set ids to the loop after checking that the goal makes sense for them.
+2. **`yVariant` maps face letters only.** See section 6.
+3. **Users can rate their own solves, and nothing stops duplicate submissions.** This is intended for now. Accounts exist now, so decide the rule.
+4. **Search budget errors reach the user as text.** `search budget exceeded` appears in the Learn screen's toast. The planner does not retry. Consider a smaller maximum depth or a clearer message.
+5. **The `warm` worker message is unused.** See section 8.
+6. **The category and segment limits are written twice.** `ALG_CATEGORIES` in `screens/community.js` duplicates the list in `functions/validate.js`. `MAX_SEGMENTS` in `screens/build.js` duplicates the one in `functions/validate.js`. Keep each pair in sync by hand. If the server gets a category the client does not know, it stores `other` and the label is wrong without an error. A test that compares the two lists would catch this.
 
 ## 17. How to add an algorithm
 

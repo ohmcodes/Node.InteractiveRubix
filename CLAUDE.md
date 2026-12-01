@@ -17,8 +17,8 @@ Web app that teaches people to solve a 3x3 Rubik's cube: a 3D cube you can orbit
 | Build client into `public/` | `npm run build` |
 | Run production server | `npm start` → http://localhost:3000 |
 | Tests | `npm test` |
-| Docker up | `docker compose -f deploy/docker-compose.yaml up -d --build` |
-| Docker down | `docker compose -f deploy/docker-compose.yaml down` |
+| Docker up | `docker compose up -d --build` |
+| Docker down | `docker compose down` |
 
 ## Layout
 No bulky `server.js`: it only wires things together. Everything else lives in these folders:
@@ -36,12 +36,11 @@ No bulky `server.js`: it only wires things together. Everything else lives in th
 | `public/` | Vite build output (git-ignored). Express serves it. |
 | `docs/` | `DEV_GUIDE.md`, `USER_GUIDE.md`, `API.md`, `METHODS.md`. |
 | `test/` | `node --test` suites. |
-| `deploy/` | `Dockerfile`, `docker-compose.yaml`. |
 
 ## Rules
 - Keep these current with every change: `README.md`, `CHANGELOG.md`, `FEATURES.md`, `docs/DEV_GUIDE.md` (developer docs and the reasoning behind decisions), `docs/USER_GUIDE.md` (end-user docs), `docs/API.md`.
 - For complex code, explain the *why* in `docs/DEV_GUIDE.md` so the next developer doesn't re-learn it.
-- `.env.example`, `deploy/Dockerfile` and `deploy/docker-compose.yaml` must stay in sync with config in `functions/config.js`.
+- `.env.example`, `Dockerfile` and `docker-compose.yaml` (repo root, where the git-deploy automation expects them) must stay in sync with config in `functions/config.js`.
 - Code in `libs/cube` and `libs/solver` must stay DOM-free: the server and tests import it.
 - Every algorithm added to `libs/solver/algsets.js` must pass `test/algs.test.js` (it must preserve the pieces its stage promises to keep).
 - Every method must pass the full-solve test in `test/methods.test.js` (random scrambles end solved).

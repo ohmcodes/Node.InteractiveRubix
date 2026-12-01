@@ -300,3 +300,6 @@ dialog .dlg-body { padding: 16px; display: flex; flex-direction: column; gap: 14
 .loop-item .loop-svg svg { width: 26px; height: 26px; }
 .loop-item { font-weight: 600; }
 .loop-wrap > .btn { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Face-names toggle: a small "F" tag */
+.labels-icon { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1.6px solid currentColor; border-radius: 5px; font: 800 11px system-ui, sans-serif; }

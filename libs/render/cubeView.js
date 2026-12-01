@@ -22,7 +22,7 @@ export class CubeView {
   constructor(host) {
     this.host = host;
     this.palette = {};
-    this.labels = false;
+    this.labelGroup = null; // face names (Front, Back, ...), built on first use
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     host.appendChild(this.renderer.domElement);
@@ -115,6 +115,38 @@ export class CubeView {
     this.stickers.forEach((s, i) => s.material.emissive.set(set.has(i) ? 0x333333 : 0x000000));
   }
 
+  /**
+   * Float a name beside each face: Top (U), Front (F), ... They hang in the
+   * scene, not on the cubies, because move letters name the side of the cube
+   * in front of you, whatever pieces are there (and x y z don't move them).
+   * All six always show: sides facing away from you are drawn faded (see tick).
+   */
+  setFaceLabels(on) {
+    if (on && !this.labelGroup) {
+      this.labelGroup = new THREE.Group();
+      const FACES = [['Top', 'U', [0, 1, 0]], ['Down', 'D', [0, -1, 0]], ['Front', 'F', [0, 0, 1]], ['Back', 'B', [0, 0, -1]], ['Right', 'R', [1, 0, 0]], ['Left', 'L', [-1, 0, 0]]];
+      for (const [name, letter, n] of FACES) {
+        const c = document.createElement('canvas'); c.width = 256; c.height = 96;
+        const g = c.getContext('2d');
+        g.fillStyle = 'rgba(14,16,21,0.82)';
+        g.beginPath(); g.roundRect(4, 4, 248, 88, 44); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 3; g.stroke();
+        g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = '700 44px system-ui, sans-serif'; g.fillText(`${name} ${letter}`, 128, 50);
+        const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+        // depthTest off: the far-side names show through the cube, faded.
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false }));
+        s.userData.normal = new THREE.Vector3(...n);
+        s.scale.set(1.0, 0.375, 1);
+        s.position.set(...n.map((k) => k * 2.25));
+        s.renderOrder = 2;
+        this.labelGroup.add(s);
+      }
+      this.scene.add(this.labelGroup);
+    }
+    if (this.labelGroup) this.labelGroup.visible = on;
+  }
+
   /** Show the pieces a turn moved (on/off, and the accent color). */
   setRecentStyle(on, color) {
     this.recentOn = on;
@@ -196,6 +228,10 @@ export class CubeView {
       if (t >= 1) this.finishAnim();
     }
     this.controls.update();
+    if (this.labelGroup?.visible) {
+      // Bright on the sides you can see, faded on the ones facing away.
+      for (const s of this.labelGroup.children) s.material.opacity = s.userData.normal.dot(this.camera.position) > 0.5 ? 1 : 0.32;
+    }
     this.renderer.render(this.scene, this.camera);
   }
 

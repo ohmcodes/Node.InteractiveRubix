@@ -16,6 +16,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Hover the Loop button (or tap it on a touch screen) to pick what it repeats: This step, This stage or Whole solve. Each has its own icon (1, stacked bars, ∞), and the button shows the icon of the mode in use.
 - 🔁 on each guide step: loops just that step, e.g. `(F U F' U') ×4`, over and over until you turn Loop off.
 
+- Face names on the cube: the F button in the player bar (or K) shows Top U, Down D, Front F, Back B, Left L and Right R beside each side. Sides facing away show faded. Remembered between visits.
+
 ### Changed
 
 - Guide steps that repeat a short sequence, like `(R U R' U') ×5` in the beginner corners, now show the 4 moves once with a ×5 badge instead of all 20. Stepping with → loops the highlight through those 4 moves and shows "round 2 of 5", so there are only 4 moves to remember.

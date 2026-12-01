@@ -17,7 +17,7 @@ export const CUBE_SCHEMES = {
   colorblind: { name: 'Color-blind friendly', U: '#f0e442', D: '#ffffff', F: '#009e73', B: '#0072b2', R: '#e69f00', L: '#cc79a7', X: '#5b5f6b' },
 };
 
-const DEFAULTS = { mode: 'system', accent: 'ocean', scheme: 'standard', speed: 1, pause: 300, sound: true, volume: 0.5, rankedPost: 'ask', hints: true, recent: true, loopScope: 'stage', name: '' };
+const DEFAULTS = { mode: 'system', accent: 'ocean', scheme: 'standard', speed: 1, pause: 300, sound: true, volume: 0.5, rankedPost: 'ask', hints: true, recent: true, loopScope: 'stage', faceLabels: false, name: '' };
 let settings = { ...DEFAULTS, ...load('settings', {}) };
 if (settings.loopStage === false) settings.loopScope = 'all'; // older on/off setting
 delete settings.loopStage;

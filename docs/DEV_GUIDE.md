@@ -299,6 +299,10 @@ An earlier version turned `controls.enabled` off and on instead. On touch screen
 - **Trackball, not orbit.** `OrbitControls` keeps the camera's "up" fixed and stops at the poles, so you can never turn the bottom (white) face to the top. `TrackballControls` turns freely about any axis. Its `keys` list is emptied because it would otherwise read A/S/D from the window, and D and S are cube hotkeys. `handleResize()` runs in `resize()` because trackball caches the canvas rect. `resetCamera()` also resets `camera.up`, since trackball changes it.
 - **Lights ride with the camera.** The key and fill lights are children of the camera (and the camera is added to the scene so they render). With fixed world lights, whatever face you turned toward you could be in shadow; the bottom face was. An ambient and a light hemisphere fill keep side faces readable.
 
+### Face names
+
+`setFaceLabels(on)` builds six canvas-texture sprites once (lazily) and parks them 2.25 units out along each face normal. They live in the scene, not on the cubies: a move letter names a side of the cube relative to you, whatever pieces sit there, and the view snaps cubies back to the grid after each turn anyway. `depthTest` is off so all six always show; `tick` fades the ones whose normal points away from the camera (dot product < 0.5), so you can tell near from far. Sprites aren't in the sticker raycast, so they never block a drag. The `faceLabels` setting is toggled by the player-bar button and K.
+
 ### Recently moved pieces
 
 `animateMove` passes the turned layer's cubies to `markRecent`: they swap to `recentBodyMat` (accent-tinted, seen in the grooves) and show an `EdgesGeometry` outline that is a child of the cubie, so it turns with it. It stays until the next turn. This is separate from the sticker `emissive` used by hints, so the two never undo each other. `setState` clears it (a jump is not a turn), and x/y/z rotations clear it (every piece moved). `setRecentStyle(on, color)` is driven by the `recent` setting and the accent.

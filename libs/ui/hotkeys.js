@@ -23,6 +23,7 @@ export const HOTKEYS = [
   ['Enter', 'Start / stop the timer (Free play)'],
   ['T', 'Dark / light theme'],
   ['P', 'Hide / show the side panel'],
+  ['K', 'Show / hide the face names (Front, Back, Left, Right, Top, Down)'],
   ['?', 'This help'],
 ];
 
@@ -62,6 +63,7 @@ export function bindHotkeys({ ctrl, player, toggleTheme, togglePanel, openHelp, 
       case 'KeyT': toggleTheme(); break;
       case 'KeyP': togglePanel?.(); break;
       case 'KeyV': ctrl.view.resetCamera(); break;
+      case 'KeyK': setSettings({ faceLabels: !getSettings().faceLabels }); break;
       case 'KeyN': scr?.onKey?.('scramble'); break;
       case 'KeyG': scr?.onKey?.('guide'); break;
       case 'KeyH': scr?.onKey?.('hint'); break;

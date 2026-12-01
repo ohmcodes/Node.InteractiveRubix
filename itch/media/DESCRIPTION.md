@@ -24,6 +24,7 @@ Interactive Rubix is a 3D Rubik's cube you can turn, spin and zoom, with a patie
 | Turn a layer | Drag a sticker | U D L R F B M E S (Shift = reverse, 2 first = double) |
 | Zoom | Mouse wheel / pinch | |
 | Reset the view | | V |
+| Show face names (Front, Back, ...) | F button | K |
 | Step through a guide | | ← / → |
 | New scramble | | N |
 | Undo / Redo | | Ctrl+Z / Ctrl+Y |

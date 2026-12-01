@@ -358,6 +358,7 @@ The bar under the cube controls any guide, algorithm, or solve:
 | Turn | How fast each turn animates, 0.25x to 3x | [ and ] |
 | Pause | Wait between moves while playing, none to 2 s | |
 | ⌖ | Reset the view | V |
+| F (in a box) | Show the face names on the cube: Top U, Down D, Front F, Back B, Left L, Right R. The sides facing you are bright; the sides facing away show faded through the cube. The app remembers your choice. | K |
 | ⌨ | Show the move pad | |
 
 The "now" card in the corner shows the next move and what it does.

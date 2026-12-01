@@ -136,6 +136,12 @@ const speedLabel = h('span', {}, getSettings().speed + '×');
 const PAUSES = [[0, 'none'], [150, '0.15 s'], [300, '0.3 s'], [600, '0.6 s'], [1000, '1 s'], [2000, '2 s']];
 const pauseSel = h('select', { 'aria-label': 'Pause between moves', title: 'Pause between moves', onchange: () => setSettings({ pause: +pauseSel.value }) },
   PAUSES.map(([v, l]) => h('option', { value: v, selected: v === getSettings().pause }, l)));
+// Face names on the cube (Front F, Back B, ...): saved, and K toggles them too.
+const labelsBtn = btn('', 'Show face names: Front, Back, Left, Right, Top, Down (K)', () => setSettings({ faceLabels: !getSettings().faceLabels }));
+labelsBtn.append(h('span', { class: 'labels-icon' }, 'F'));
+const drawLabels = (s) => { ctrl.view.setFaceLabels(s.faceLabels); labelsBtn.classList.toggle('active', s.faceLabels); labelsBtn.setAttribute('aria-pressed', String(s.faceLabels)); };
+drawLabels(getSettings());
+onSettings(drawLabels);
 const padBtn = btn('⌨', 'Show move buttons (for touch)', () => { movepad.hidden = !movepad.hidden; padBtn.classList.toggle('active', !movepad.hidden); });
 playerbar.append(
   btn('⟲', 'Restart (Home)', () => player.goto(0)),
@@ -148,6 +154,7 @@ playerbar.append(
   h('label', { class: 'speed', title: 'How fast each turn animates ([ and ])' }, 'Turn', speedInput, speedLabel),
   h('label', { class: 'speed' }, 'Pause', pauseSel),
   btn('⌖', 'Reset view (V)', () => ctrl.view.resetCamera()),
+  labelsBtn,
   padBtn,
 );
 player.on(() => {

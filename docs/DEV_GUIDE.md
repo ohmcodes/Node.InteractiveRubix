@@ -284,6 +284,8 @@ A drag must move the pointer at least 14 pixels before this runs. That keeps a t
 - A press on the background, or any press while a guide plays, belongs to the camera.
 - Extra fingers join the gesture that is already going. A second finger during a background rotate makes it a pinch, even if that finger lands on a sticker. Extra fingers during a sticker swipe are ignored.
 
+**Phone layout.** On screens 860 px wide or less, the page never scrolls. The screen is split: the cube on top and the panel below in portrait, or side by side when a phone is held sideways. The panel scrolls on its own. A scrolling page doesn't work there, because the cube takes every touch on it, so the page could only be scrolled from a thin strip (or not at all in landscape). See the end of `screens/styles.css`.
+
 An earlier version turned `controls.enabled` off and on instead. On touch screens (iPad and iPhone in particular) the controls could take the finger before that ran, so the view spun while the layer turned. Don't go back to toggling `enabled`.
 
 ### Camera controls and lights

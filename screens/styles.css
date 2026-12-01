@@ -199,15 +199,16 @@ dialog .dlg-body { padding: 16px; display: flex; flex-direction: column; gap: 14
 @keyframes spin { to { transform: rotate(360deg); } }
 .ico { line-height: 1; }
 
-/* phones & small tablets: cube on top, panel below */
+/* phones & small tablets: cube on top, panel below. The page itself does not
+   scroll: the cube takes every touch on it (to turn layers and look around), so
+   a scrolling page could only be scrolled from a thin strip. Instead the screen
+   is split and the panel scrolls on its own, so it is always in view. */
 @media (max-width: 860px) {
-  body { overflow: auto; }
-  #app { height: auto; min-height: 100dvh; }
-  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 56fr) minmax(0, 44fr); }
   .playerbar .progress { min-width: 0; flex-basis: 100%; order: 10; }
   .top-actions .btn.icon { width: 32px; }
-  .stage { order: -1; height: 62dvh; min-height: 340px; }
-  .side { border-right: 0; border-top: 1px solid var(--border); overflow: visible; padding: 12px 16px; }
+  .stage { order: -1; }
+  .side { border-right: 0; border-top: 1px solid var(--border); padding: 12px 16px; overscroll-behavior: contain; }
   .brand span { display: none; }
   .topbar { padding: 6px 10px; gap: 6px; }
   .tabs button { padding: 8px 9px; }
@@ -216,6 +217,11 @@ dialog .dlg-body { padding: 16px; display: flex; flex-direction: column; gap: 14
   .movepad { grid-template-columns: repeat(6, 1fr); left: 8px; right: 8px; bottom: 8px; }
   .playerbar { padding: 6px 8px; }
   .speed input { width: 70px; }
+}
+/* phones held sideways: cube on the left, panel on the right */
+@media (max-width: 860px) and (orientation: landscape) and (max-height: 560px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 44%); grid-template-rows: minmax(0, 1fr); }
+  .side { border-top: 0; border-left: 1px solid var(--border); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 

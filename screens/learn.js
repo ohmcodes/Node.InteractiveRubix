@@ -50,8 +50,8 @@ export function renderStages(container, steps, stages, player, { onPick } = {}) 
       s.card.classList.toggle('done', s.stage < curStage);
     });
     chipEls.forEach((c, i) => { c.classList.toggle('done', i < player.index); c.classList.toggle('current', i === player.index); });
-    // Keep the current step visible inside the side panel only. On phones the
-    // panel isn't a scroll box, and scrolling the page would hide the cube.
+    // Keep the current step visible inside the side panel only (never scroll
+    // the page: that would hide the cube).
     const panel = container.closest('.side');
     if (cur >= 0 && player.playing && panel && panel.scrollHeight > panel.clientHeight + 1 && getComputedStyle(panel).overflowY !== 'visible') {
       const el = stepEls[cur].el;

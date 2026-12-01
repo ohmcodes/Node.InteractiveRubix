@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Phones and small tablets: the side panel is always on screen. Before, the page had to be scrolled to reach it, and almost every touch landed on the cube instead. Now the cube sits on top with the panel below it in portrait, or side by side in landscape. The panel scrolls on its own.
 - Touch screens: swiping a sticker no longer also spins the view. A touch that starts on the cube only turns a layer, and a touch on the background only turns the view. Pinch to zoom no longer turns a layer when a finger lands on the cube.
 
 ## [0.4.0] - 2026-11-30

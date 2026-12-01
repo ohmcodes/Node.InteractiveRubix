@@ -38,6 +38,7 @@ node itch/media/scripts/seed-leaderboard.mjs
 
 ```bash
 node itch/media/scripts/images.mjs          # cube renders + cover, banner, backgrounds
+node itch/media/scripts/falling-bg.mjs      # animated falling-cubes background GIF (no app server needed, ~15 s)
 node itch/media/scripts/images.mjs renders  # only capture the cube renders again
 node itch/media/scripts/images.mjs compose  # only rebuild the images from the templates (no server needed)
 node itch/media/scripts/screenshots.mjs     # all screenshots
@@ -71,6 +72,8 @@ To use a server on another address, set `MEDIA_BASE_URL`, for example `http://lo
 | `banner-1920x600.png` | 1920x600, ~820 KB | The same banner at 2x |
 | `background-1920x1080.png` | 1920x1080, ~780 KB | itch page background. Dark, with details only at the sides of the 960px column |
 | `background-tile-512.png` | 512x512, ~8 KB | A seamless repeating background, to use instead of the one above |
+| `background-falling-640.gif` | 640x640, 8 s loop at 15 fps, ~2.2 MB | Animated background: falling, tumbling cubes. Seamless tile that loops in time too. `falling-bg.mjs 512 6 12` makes a smaller one |
+| `background-falling-640-preview.png` | 640x640 | First frame of the GIF, for a quick look |
 | `embed-bg-1280x720.png` | 1280x720, ~450 KB | A calm backdrop for loading screens, devlogs or social posts |
 | `screenshot-1-learn.png` | 1920x1080, ~0.5 MB | Learn with a beginner guide loaded and playing |
 | `screenshot-2-freeplay.png` | 1920x1080, ~0.5 MB | Free play with the timer running |

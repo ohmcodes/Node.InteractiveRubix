@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "rubix", "runtimeExecutable": "node", "runtimeArgs": ["server.js"], "port": 3000 },
+    { "name": "rubix-dev", "runtimeExecutable": "npx", "runtimeArgs": ["vite"], "port": 5173 }
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>cover</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { width: 630px; height: 500px; background: radial-gradient(ellipse at 50% 38%, #1b2233 0%, var(--bg) 70%); }
+  .grid { --cell: 36px; -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); }
+  .g1 { width: 420px; height: 320px; left: 105px; top: 40px; background: radial-gradient(circle, rgb(59 130 246 / .55), transparent 65%); }
+  .g2 { width: 260px; height: 200px; left: 340px; top: 170px; background: radial-gradient(circle, rgb(255 88 0 / .22), transparent 65%); }
+  .cube { width: 340px; left: 145px; top: 6px; }
+  .text { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .title { font-size: 50px; }
+  .tagline { font-size: 17px; }
+</style></head>
+<body>
+  <div class="grid"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <img class="cube" src="../out/renders/cube-hero.png" alt="">
+  <div class="text">
+    <h1 class="title">Rubix <span class="accent">Interactive</span></h1>
+    <p class="tagline">Learn to solve the Rubik's cube, step by step</p>
+    <div class="stripe"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="noise"></div><div class="vignette" style="opacity:.6"></div>
+</body></html>

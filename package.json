@@ -1,0 +1,28 @@
+{
+  "name": "rubix-interactive",
+  "version": "0.4.0",
+  "description": "Learn to solve a Rubik's cube step by step: 3D cube, method guides (Beginner, CFOP, Roux, ZZ), state input and community solves.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "ohmcodes",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:itch": "vite build --mode itch && node itch/zip.mjs",
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "cubejs": "^1.3.2",
+    "express": "^5.1.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0",
+    "vite": "^7.1.0"
+  }
+}

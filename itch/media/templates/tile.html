@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>tile</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* Seamless 512px tile: grid period 64px divides 512, noise uses stitchTiles,
+     and the sticker dots sit on whole cells so the edges match when repeated. */
+  body { width: 512px; height: 512px; background: #0d0f14; }
+  .grid { --cell: 64px; background-image:
+    linear-gradient(to right, rgb(255 255 255 / .035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / .035) 1px, transparent 1px); }
+  .dot { position: absolute; width: 10px; height: 10px; border-radius: 3px; opacity: .14; }
+  .noise { background-size: 256px 256px; opacity: .035; }
+</style></head>
+<body>
+  <div class="grid"></div>
+  <div class="dot" style="left:27px;top:91px;background:var(--yellow)"></div>
+  <div class="dot" style="left:219px;top:27px;background:var(--blue)"></div>
+  <div class="dot" style="left:347px;top:219px;background:var(--orange)"></div>
+  <div class="dot" style="left:91px;top:347px;background:var(--green)"></div>
+  <div class="dot" style="left:283px;top:411px;background:var(--red)"></div>
+  <div class="dot" style="left:475px;top:155px;background:#ffffff;opacity:.08"></div>
+  <div class="noise"></div>
+</body></html>

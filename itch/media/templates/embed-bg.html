@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>embed-bg</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* Calm backdrop behind the game embed / while it loads. */
+  body { width: 1280px; height: 720px; background: radial-gradient(ellipse at 50% 42%, #1a2030 0%, #0d0f14 72%); }
+  .grid { --cell: 40px; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 10%, transparent 70%); opacity: .7; }
+  .g1 { width: 560px; height: 460px; left: 360px; top: 60px; background: radial-gradient(circle, rgb(59 130 246 / .28), transparent 65%); }
+  .cube { width: 300px; left: 490px; top: 140px; opacity: .9; }
+  .text { position: absolute; left: 0; right: 0; top: 478px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .title { font-size: 34px; }
+  .tagline { font-size: 15px; }
+</style></head>
+<body>
+  <div class="grid"></div>
+  <div class="glow g1"></div>
+  <img class="cube" src="../out/renders/cube-solved.png" alt="">
+  <div class="text">
+    <h1 class="title">Rubix <span class="accent">Interactive</span></h1>
+    <p class="tagline">Learn to solve the Rubik's cube, step by step</p>
+  </div>
+  <div class="noise" style="opacity:.04"></div><div class="vignette"></div>
+</body></html>

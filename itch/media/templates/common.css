@@ -1,0 +1,57 @@
+/* Shared look for itch.io page art. Tokens match screens/styles.css (dark theme). */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=block');
+
+:root {
+  --accent: #3b82f6;
+  --accent-2: #60a5fa;
+  --bg: #0e1015;
+  --bg-elev: #171a22;
+  --bg-sunk: #0b0d11;
+  --text: #e8eaf0;
+  --muted: #9aa1b2;
+  --border: #2a2f3c;
+  --yellow: #ffd500; --green: #009b48; --orange: #ff5800; --red: #b71234; --blue: #0046ad; --white: #ffffff;
+  --title: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+/* Background layers: glow, grid, noise, vignette. Each is an absolutely placed div. */
+.glow { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+.grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / .045) 1px, transparent 1px);
+  background-size: var(--cell, 40px) var(--cell, 40px);
+}
+.noise { position: absolute; inset: 0; background-image: var(--noise); opacity: .05; mix-blend-mode: overlay; }
+.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgb(0 0 0 / .55) 100%); }
+.cube { position: absolute; display: block; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .55)); }
+
+.title {
+  font-family: var(--title); font-weight: 700; letter-spacing: -.02em; line-height: 1; margin: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #c9d3e6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.title .accent { background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tagline { color: var(--muted); font-weight: 500; margin: 0; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  font: 600 12px/1 var(--body); color: #cfe0ff; padding: 6px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.stripe { display: flex; gap: 4px; }
+.stripe i { display: block; width: 18px; height: 5px; border-radius: 3px; }
+.stripe i:nth-child(1) { background: var(--yellow); } .stripe i:nth-child(2) { background: var(--orange); }
+.stripe i:nth-child(3) { background: var(--green); } .stripe i:nth-child(4) { background: var(--white); }
+.stripe i:nth-child(5) { background: var(--red); } .stripe i:nth-child(6) { background: var(--blue); }

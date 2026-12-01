@@ -1,0 +1,31 @@
+# Every name is prefixed with the project name so this stack can't clash
+# with other containers or volumes on the same machine.
+name: rubixinteractive
+
+services:
+  app:
+    container_name: rubixinteractive-app
+    image: rubixinteractive-app:latest
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      PORT: 3000
+      DB_PATH: /app/data/rubix.db
+      # Lets the itch.io build call this server. Override in .env if needed.
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://*.itch.zone}
+      # Sign in with itch.io: set ITCH_CLIENT_ID in .env (see .env.example).
+      ITCH_CLIENT_ID: ${ITCH_CLIENT_ID:-}
+      PUBLIC_URL: ${PUBLIC_URL:-https://irubix.ohmcodes.com}
+    ports:
+      - "${RUBIX_PORT:-3000}:3000"
+    volumes:
+      - rubixinteractive_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  rubixinteractive_data:
+    name: rubixinteractive_data

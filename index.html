@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rubix Interactive</title>
+  <meta name="description" content="Learn to solve a Rubik's cube step by step with Beginner, CFOP, Roux and ZZ guides." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>
+    // Set theme before first paint to avoid a flash.
+    try {
+      var s = JSON.parse(localStorage.getItem('rubix:settings') || '{}');
+      var m = s.mode || 'system';
+      if (m === 'system') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = m;
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/screens/app.js"></script>
+</body>
+</html>

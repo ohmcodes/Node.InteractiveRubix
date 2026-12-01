@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>end-card</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { width: 1920px; height: 1080px; background: radial-gradient(ellipse at 50% 45%, #1a2131 0%, var(--bg) 70%); }
+  .grid { --cell: 60px; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 70%); }
+  .g1 { width: 1000px; height: 700px; left: 460px; top: 160px; background: radial-gradient(circle, rgb(59 130 246 / .35), transparent 65%); }
+  .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+  .logo { width: 150px; height: 150px; border-radius: 32px; box-shadow: 0 20px 60px rgb(0 0 0 / .5), 0 0 0 1px var(--border); }
+  .title { font-size: 92px; }
+  .play { font: 600 44px/1.1 var(--title); color: var(--text); margin: 0; }
+  .url { font: 600 36px/1 var(--body); color: #cfe0ff; padding: 16px 30px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 22%, transparent); border: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); }
+  .itch { font: 500 28px/1 var(--body); color: var(--muted); margin: 0; }
+  .itch b { color: #fa5c5c; font-weight: 700; }
+</style></head>
+<body>
+  <div class="grid"></div><div class="glow g1"></div>
+  <div class="wrap">
+    <img class="logo" src="../../../assets/favicon.svg" alt="">
+    <h1 class="title">Rubix <span class="accent">Interactive</span></h1>
+    <p class="play">Play free in your browser</p>
+    <div class="url">irubix.ohmcodes.com</div>
+    <p class="itch">Sign in with <b>itch.io</b> to rank</p>
+  </div>
+  <div class="noise"></div><div class="vignette" style="opacity:.7"></div>
+</body></html>

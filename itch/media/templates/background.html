@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>background</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* Page background behind itch's centered ~960px column: keep the middle calm,
+     put the few details at the sides, keep contrast low so text stays readable. */
+  body { width: 1920px; height: 1080px; background: radial-gradient(ellipse at 50% 30%, #131826 0%, #0c0e13 75%); }
+  .grid { --cell: 48px; opacity: .8; -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 32%, transparent 68%, #000 100%); mask-image: linear-gradient(90deg, #000 0%, transparent 32%, transparent 68%, #000 100%); }
+  .g1 { width: 700px; height: 700px; left: -260px; top: 120px; background: radial-gradient(circle, rgb(59 130 246 / .16), transparent 65%); }
+  .g2 { width: 700px; height: 700px; right: -260px; top: 380px; background: radial-gradient(circle, rgb(59 130 246 / .12), transparent 65%); }
+  .cube { opacity: .16; filter: blur(2px) saturate(.7); }
+  .c1 { width: 420px; left: 40px; top: 520px; transform: rotate(-12deg); }
+  .c2 { width: 300px; right: 70px; top: 90px; transform: rotate(10deg); }
+  .c3 { width: 170px; left: 250px; top: 120px; transform: rotate(18deg); opacity: .09; filter: blur(4px); }
+  .c4 { width: 200px; right: 230px; top: 760px; transform: rotate(-20deg); opacity: .09; filter: blur(4px); }
+</style></head>
+<body>
+  <div class="grid"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <img class="cube c1" src="../out/renders/cube-hero.png" alt="">
+  <img class="cube c2" src="../out/renders/cube-turn.png" alt="">
+  <img class="cube c3" src="../out/renders/cube-solved.png" alt="">
+  <img class="cube c4" src="../out/renders/cube-hero.png" alt="">
+  <div class="noise" style="opacity:.04"></div><div class="vignette"></div>
+</body></html>

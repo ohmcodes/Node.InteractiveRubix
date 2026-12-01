@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>title-card</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { width: 1920px; height: 1080px; background: radial-gradient(ellipse at 50% 40%, #1b2233 0%, var(--bg) 70%); }
+  .grid { --cell: 60px; -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 15%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 42%, #000 15%, transparent 70%); }
+  .g1 { width: 1100px; height: 800px; left: 410px; top: 40px; background: radial-gradient(circle, rgb(59 130 246 / .45), transparent 65%); }
+  .cube { width: 520px; left: 700px; top: 110px; }
+  .text { position: absolute; left: 0; right: 0; top: 700px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .title { font-size: 112px; }
+  .tagline { font-size: 38px; }
+</style></head>
+<body>
+  <div class="grid"></div><div class="glow g1"></div>
+  <img class="cube" src="../out/renders/cube-hero.png" alt="">
+  <div class="text">
+    <h1 class="title">Rubix <span class="accent">Interactive</span></h1>
+    <p class="tagline">Learn to solve the Rubik's cube, step by step</p>
+  </div>
+  <div class="noise"></div><div class="vignette" style="opacity:.7"></div>
+</body></html>

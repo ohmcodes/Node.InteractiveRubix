@@ -62,6 +62,7 @@ The first time you open the app, a "How to use the cube" card shows over the cub
 - **Reset the view.** Press ⌖ or V.
 - **Keys.** U D L R F B turn a face. Shift turns it the other way. 2 gives a half turn. X Y Z turn the whole cube.
 - **Move pad.** Press ⌨ to show the pad for touch screens.
+- **Bigger cube.** Press ◧ in the top bar, or P, to hide the side panel. Press ▣ or P again, or pick a tab, to bring it back. The app remembers your choice.
 
 While a guide plays, dragging only looks around. It does not turn a layer.
 
@@ -368,6 +369,7 @@ To look at any face, drag the background. The view turns freely, so you can flip
 - Drag a sticker to turn its layer.
 - Drag the background, or use one finger, to look around the cube.
 - Pinch to zoom.
+- On a phone, the cube is on top and the panel below it (side by side when you hold the phone sideways). The panel scrolls on its own. Press ◧ in the top bar to hide the panel and give the cube the whole screen.
 - Press ⌨ in the player bar to show the move pad. The pad has the face moves, their primes, M, x, y, z, and undo (↶).
 
 ## Settings

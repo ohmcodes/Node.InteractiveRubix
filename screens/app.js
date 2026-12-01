@@ -29,10 +29,13 @@ const app = document.getElementById('app');
 const tabs = h('nav', { class: 'tabs', role: 'tablist', 'aria-label': 'Screens' });
 const themeBtn = h('button', { class: 'btn ghost icon', title: 'Toggle dark / light (T)', 'aria-label': 'Toggle dark or light mode', onclick: () => toggleTheme() });
 const soundBtn = h('button', { class: 'btn ghost icon', title: 'Sound on / off', 'aria-label': 'Sound on or off', onclick: () => setSettings({ sound: !getSettings().sound }) });
+// Hide the side panel for a bigger cube (P). Remembered between visits.
+const panelBtn = h('button', { class: 'btn ghost icon', title: 'Hide / show the panel (P)', 'aria-label': 'Hide or show the panel', onclick: () => togglePanel() });
 const top = h('header', { class: 'topbar' },
   h('div', { class: 'brand' }, h('img', { src: assetUrl('favicon.svg'), alt: '' }), h('span', {}, 'Rubix Interactive')),
   tabs,
   h('div', { class: 'top-actions' },
+    panelBtn,
     soundBtn,
     themeBtn,
     h('button', { class: 'btn ghost icon', title: 'Settings', 'aria-label': 'Settings', onclick: () => openSettings() }, '⚙'),
@@ -63,7 +66,15 @@ const stage = h('section', { class: 'stage' }, h('div', { style: { position: 're
 if (!loadPref('seenControls', false)) controlsCard.hidden = false;
 stage.firstChild.style.display = 'grid';
 viewport.style.position = 'absolute'; viewport.style.inset = '0';
-app.append(top, h('main', { class: 'layout' }, side, stage));
+const layout = h('main', { class: 'layout' }, side, stage);
+app.append(top, layout);
+function togglePanel(show = layout.classList.contains('panel-hidden')) {
+  layout.classList.toggle('panel-hidden', !show);
+  panelBtn.textContent = show ? '◧' : '▣';
+  panelBtn.setAttribute('aria-pressed', String(!show));
+  savePref('panelHidden', !show);
+}
+togglePanel(!loadPref('panelHidden', false));
 
 const ctrl = new CubeController(viewport);
 const player = new Player(ctrl);
@@ -168,11 +179,12 @@ function go(id, arg) {
   current = next;
   clear(side); clear(hud);
   for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.id === next.id));
+  if (arg?.fromTab) togglePanel(true); // picking a tab means you want to see it
   if (history.replaceState) history.replaceState(null, '', '#' + next.id + (arg?.hash ? '&' + arg.hash : ''));
   next.mount(ctx, side, arg);
 }
 for (const s of SCREENS) {
-  tabs.append(h('button', { role: 'tab', 'data-id': s.id, onclick: () => go(s.id) }, s.title));
+  tabs.append(h('button', { role: 'tab', 'data-id': s.id, onclick: () => go(s.id, { fromTab: true }) }, s.title));
 }
 
 window.addEventListener("hashchange", () => {
@@ -180,7 +192,7 @@ window.addEventListener("hashchange", () => {
   if (id && id !== current?.id && SCREENS.some((s) => s.id === id)) go(id, { id: new URLSearchParams(location.hash.slice(1).replace(/^(\w+)&?/, '')).get('id') });
 });
 
-bindHotkeys({ ctrl, player, toggleTheme, openHelp, screen: () => current });
+bindHotkeys({ ctrl, player, toggleTheme, togglePanel: () => togglePanel(), openHelp, screen: () => current });
 refreshAccount(); // drop a saved itch.io session the server no longer knows
 
 // Deep links: #play&s=<scramble>&m=<moves>  or  #community&id=12

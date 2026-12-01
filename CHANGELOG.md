@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Hide the side panel for a bigger cube: the ◧ button in the top bar, or the P key. The app remembers the choice, and picking a tab shows the panel again.
 - README: link to the playable demo on itch.io, screenshots and a feature GIF.
 
 ### Fixed

@@ -22,10 +22,11 @@ export const HOTKEYS = [
   ['H', 'Hint: show the next move'],
   ['Enter', 'Start / stop the timer (Free play)'],
   ['T', 'Dark / light theme'],
+  ['P', 'Hide / show the side panel'],
   ['?', 'This help'],
 ];
 
-export function bindHotkeys({ ctrl, player, toggleTheme, openHelp, screen }) {
+export function bindHotkeys({ ctrl, player, toggleTheme, togglePanel, openHelp, screen }) {
   let double = false;
   window.addEventListener('keydown', (e) => {
     const t = e.target;
@@ -59,6 +60,7 @@ export function bindHotkeys({ ctrl, player, toggleTheme, openHelp, screen }) {
       case 'BracketLeft': setSettings({ speed: Math.max(0.25, getSettings().speed - 0.25) }); break;
       case 'BracketRight': setSettings({ speed: Math.min(3, getSettings().speed + 0.25) }); break;
       case 'KeyT': toggleTheme(); break;
+      case 'KeyP': togglePanel?.(); break;
       case 'KeyV': ctrl.view.resetCamera(); break;
       case 'KeyN': scr?.onKey?.('scramble'); break;
       case 'KeyG': scr?.onKey?.('guide'); break;

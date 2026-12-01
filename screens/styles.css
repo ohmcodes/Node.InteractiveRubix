@@ -223,6 +223,10 @@ dialog .dlg-body { padding: 16px; display: flex; flex-direction: column; gap: 14
   .layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 44%); grid-template-rows: minmax(0, 1fr); }
   .side { border-top: 0; border-left: 1px solid var(--border); }
 }
+/* Panel hidden (◧ button or P): the cube gets the whole screen. More specific
+   than the .layout rules above, so it wins at every screen size. */
+.layout.panel-hidden { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.layout.panel-hidden > .side { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* My Cube: saved cubes */

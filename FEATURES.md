@@ -13,6 +13,7 @@ This list describes what the app does today (version 0.4.0).
 - Highlight the layer for the next move (can be turned off in Settings).
 - Six accent colors and four cube color schemes, including a color-blind friendly one.
 - Light, dark, or system theme.
+- Hide the side panel (◧ or P) to give the cube the whole screen.
 
 ## Controls help
 
@@ -154,6 +155,7 @@ These are the keys shown in the help dialog (press ?).
 | H | Hint: show the next move |
 | Enter | Start / stop the timer (Free play) |
 | T | Dark / light theme |
+| P | Hide / show the side panel |
 | ? | This help |
 
 ## Server and data

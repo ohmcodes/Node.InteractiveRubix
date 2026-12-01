@@ -110,31 +110,48 @@ export class CubeController {
   updatePaint(colors) { this.paintColors = colors; this.view.setColors(colors); }
   stopPaint() { this.paint = null; this.paintColors = null; this.view.setColors(stateColors(this.state)); }
 
+  // A press that starts on a sticker belongs to the cube (turn a layer). A press
+  // on the background belongs to the camera (look around, pinch to zoom).
+  // We listen on the host in the capture phase, so we see the press before the
+  // canvas does, and a sticker press is stopped there: the camera controls never
+  // hear about it. (Toggling controls.enabled instead was unreliable on touch:
+  // on Safari the controls could grab the finger first and spin the view while
+  // the layer turned.)
   bindPointer(host) {
     const el = this.view.renderer.domElement;
-    let drag = null;
-    el.addEventListener('pointerdown', (e) => {
+    let drag = null;          // the sticker press in progress
+    const camera = new Set(); // pointers the camera controls are using
+    const mine = new Set();   // pointers we kept from the camera
+    const onCanvas = (e) => e.target === el;
+    host.addEventListener('pointerdown', (e) => {
+      if (!onCanvas(e)) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
+      // A pinch or rotate is already going: extra fingers are part of it.
+      if (camera.size) { camera.add(e.pointerId); return; }
+      // One gesture at a time: ignore extra fingers during a sticker swipe.
+      if (mine.size) { mine.add(e.pointerId); e.stopPropagation(); return; }
       const f = this.view.pick(e.clientX, e.clientY);
-      if (f === null) return; // background: let orbit controls rotate the view
-      if (this.paint) { this.paint(f); e.stopPropagation(); return; }
-      // While a guide plays, a drag on a sticker turns the view, not a layer.
-      if (!this.interactive || this.lockTurns()) return;
+      // Background, or a guide is playing: let the camera have it.
+      if (f === null || (!this.paint && (!this.interactive || this.lockTurns()))) { camera.add(e.pointerId); return; }
+      e.stopPropagation();
+      e.preventDefault();
+      mine.add(e.pointerId);
+      if (this.paint) { this.paint(f); return; }
       drag = { f, x: e.clientX, y: e.clientY, id: e.pointerId };
-      this.view.controls.enabled = false;
     }, { capture: true });
     window.addEventListener('pointermove', (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (Math.hypot(dx, dy) < 14) return;
       const tok = moveFromDrag(this.view, drag.f, dx, dy);
-      drag = null;
-      this.view.controls.enabled = true;
+      drag = null; // one turn per swipe; keep holding and nothing else happens
       if (tok) this.move(tok, 'user');
     });
-    const end = () => { if (drag) { drag = null; this.view.controls.enabled = true; } };
+    const end = (e) => {
+      camera.delete(e.pointerId); mine.delete(e.pointerId);
+      if (drag && drag.id === e.pointerId) drag = null;
+    };
     window.addEventListener('pointerup', end);
     window.addEventListener('pointercancel', end);
-    void host;
   }
 }

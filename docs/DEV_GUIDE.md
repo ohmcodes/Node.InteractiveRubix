@@ -278,7 +278,13 @@ Why this design:
 
 A drag must move the pointer at least 14 pixels before this runs. That keeps a tap from turning a layer.
 
-While a sticker drag is in progress, the view controls are off. A drag that starts on the background is not captured, so the view turns as usual.
+**Who owns a press.** `bindPointer` listens for `pointerdown` on the viewport (the canvas's parent) in the capture phase, so it sees every press before the canvas and the camera controls do:
+
+- A press on a sticker belongs to the cube. It is stopped right there, so `TrackballControls` never learns about it. One swipe makes one turn, and holding on after that does nothing until you lift.
+- A press on the background, or any press while a guide plays, belongs to the camera.
+- Extra fingers join the gesture that is already going. A second finger during a background rotate makes it a pinch, even if that finger lands on a sticker. Extra fingers during a sticker swipe are ignored.
+
+An earlier version turned `controls.enabled` off and on instead. On touch screens (iPad and iPhone in particular) the controls could take the finger before that ran, so the view spun while the layer turned. Don't go back to toggling `enabled`.
 
 ### Camera controls and lights
 

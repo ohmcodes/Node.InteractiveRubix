@@ -52,11 +52,16 @@ export function renderStages(container, steps, stages, player, { onPick } = {}) 
       const round = r ? h('span', { class: 'chip-round muted small' }) : null;
       if (round) chips.append(round);
       const count = r ? `${r.len} × ${r.times}` : st.moves.length;
+      // Repeat just this step until Loop is turned off: drill one set of moves.
+      const loopBtn = onPick ? null : h('button', {
+        class: 'btn ghost small step-loop', title: 'Loop this step', 'aria-label': 'Loop this step',
+        onclick: (e) => { e.stopPropagation(); player.loopStep(idx); },
+      }, '🔁');
       const el = h('div', { class: 'step', onclick: () => (onPick ? onPick(idx) : player.gotoStep(idx)) },
-        h('div', { class: 'title' }, h('span', {}, st.title), h('span', { class: 'muted small' }, count)),
+        h('div', { class: 'title' }, h('span', {}, st.title), h('span', { class: 'row', style: { gap: '6px', alignItems: 'center' } }, loopBtn, h('span', { class: 'muted small' }, count))),
         st.note ? h('div', { class: 'note' }, st.note) : null, chips, words);
       el._words = words;
-      card.append(el); stepEls.push({ el, stage: si, card, chipList, lay, round, r, offset, n: st.moves.length });
+      card.append(el); stepEls.push({ el, loopBtn, stage: si, card, chipList, lay, round, r, offset, n: st.moves.length });
       offset += st.moves.length;
     });
     head.addEventListener('click', () => { explain.hidden = !explain.hidden; });
@@ -69,6 +74,7 @@ export function renderStages(container, steps, stages, player, { onPick } = {}) 
       s.el.classList.toggle('current', i === cur);
       s.el.classList.toggle('done', player.done || i < cur);
       s.el._words.hidden = i !== cur;
+      s.loopBtn?.classList.toggle('active', player.loop && player.loopScope === 'step' && i === cur);
       s.card.classList.toggle('current', s.stage === curStage);
       s.card.classList.toggle('done', s.stage < curStage);
       // Highlight by the player's position inside this step. In a repeat, the

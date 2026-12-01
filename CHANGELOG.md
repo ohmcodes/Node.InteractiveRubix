@@ -12,7 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - README: link to the playable demo on itch.io, screenshots and a feature GIF.
 
 - Settings: "Outline the pieces that just moved". After each turn, that layer's pieces get an accent-colored outline and grooves. On by default.
-- Settings: "Loop repeats only the current stage". With 🔁 on, a guide repeats the stage you're on (e.g. Middle layer) instead of the whole solve. On by default.
+- Loop in a guide can repeat just the current step, the current stage (default, e.g. Middle layer) or the whole solve: Settings → "Loop (🔁) in a guide repeats".
+- 🔁 on each guide step: loops just that step, e.g. `(F U F' U') ×4`, over and over until you turn Loop off.
 
 ### Changed
 

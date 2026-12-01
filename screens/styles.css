@@ -275,3 +275,8 @@ dialog .dlg-body { padding: 16px; display: flex; flex-direction: column; gap: 14
 .board-row.me { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .board-row.top1 { background: color-mix(in srgb, #eab308 12%, var(--bg-elev)); }
 .ranked-clock { font-variant-numeric: tabular-nums; }
+
+/* 🔁 on a guide step: loop just that step */
+.step-loop { padding: 0 6px; line-height: 1.6; font-size: 12px; opacity: .55; }
+.step:hover .step-loop, .step.current .step-loop, .step-loop.active { opacity: 1; }
+.step-loop.active { background: var(--accent); color: #fff; border-color: var(--accent); }

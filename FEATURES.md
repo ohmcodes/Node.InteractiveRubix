@@ -12,7 +12,7 @@ This list describes what the app does today (version 0.4.0).
 - Undo and redo your own moves (Ctrl+Z, Ctrl+Y).
 - Highlight the layer for the next move (can be turned off in Settings).
 - Outline the pieces that just moved, in the accent color (Settings, on by default).
-- Loop (🔁) repeats just the current guide stage, e.g. Middle layer, to learn it (Settings; off loops the whole solve).
+- Loop (🔁) repeats the current guide step, stage (default) or the whole solve (Settings). Each step also has its own 🔁 to drill just that set of moves.
 - Six accent colors and four cube color schemes, including a color-blind friendly one.
 - Light, dark, or system theme.
 - Hide the side panel (◧ or P) to give the cube the whole screen.

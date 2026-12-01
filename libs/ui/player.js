@@ -11,7 +11,7 @@ export class Player {
     this.index = 0;
     this.playing = false;
     this.loop = false;
-    this.loopStage = true; // Loop repeats the current stage (steps carry .stage), not the whole solve
+    this.loopScope = 'stage'; // what Loop repeats: 'step', 'stage' (steps carry .stage) or 'all'
     this.gap = 300; // pause between moves while playing (ms), set from settings
     this.start = null;
     this.listeners = new Set();
@@ -54,17 +54,25 @@ export class Player {
     if (this.loaded && !statesEqual(this.ctrl.state, this.states[this.index])) this.ctrl.setState(this.states[this.index], { keepHistory: true });
   }
 
-  /** [from, to) move indexes Loop repeats: the current stage, or everything. */
+  /** [from, to) move indexes Loop repeats: the current step, stage, or everything. */
   loopRange() {
     const n = this.moves.length;
-    const stageAt = (i) => this.steps[this.moves[i].step]?.stage;
     const at = Math.min(this.index, n - 1);
-    if (!this.loopStage || at < 0 || stageAt(at) === undefined) return [0, n];
-    const s = stageAt(at);
+    const key = this.loopScope === 'step' ? (i) => this.moves[i].step
+      : this.loopScope === 'stage' ? (i) => this.steps[this.moves[i].step]?.stage : null;
+    if (!key || at < 0 || key(at) === undefined) return [0, n];
+    const s = key(at);
     let a = at, b = at;
-    while (a > 0 && stageAt(a - 1) === s) a--;
-    while (b < n && stageAt(b) === s) b++;
+    while (a > 0 && key(a - 1) === s) a--;
+    while (b < n && key(b) === s) b++;
     return [a, b];
+  }
+
+  /** Loop one step: jump to its start and play it over and over. */
+  loopStep(step) {
+    this.loopScope = 'step'; this.loop = true;
+    this.gotoStep(step);
+    this.play();
   }
 
   stop() { this.playing = false; this.partial = 0; this.token++; }

@@ -52,6 +52,8 @@ On the keyboard, use the letter key for clockwise, Shift + letter for counter-cl
 
 Notes in the guides are short. The step text tells you what to do in plain words, and the chips show the moves.
 
+Each step has a small 🔁 button. Press it to play just that step over and over, to drill one set of moves. Press 🔁 in the player bar to stop.
+
 Some steps repeat the same few moves, like `( R U R' U' ) ×5`. Do those 4 moves 5 times in a row. As you step through, the highlight goes around the 4 moves again each time, and "round 2 of 5" shows how many times you have done them.
 
 ## Getting around the 3D cube
@@ -384,7 +386,7 @@ Open Settings with the gear icon at the top right.
 - **Your display name.** Used for community solves and the leaderboard.
 - **Highlight the layer for the next move.** Turns the hint highlight on or off.
 - **Outline the pieces that just moved.** After each turn, the pieces of that layer get an outline and colored grooves in your accent color, so you can see what moved. Turning the whole cube (x y z) doesn't outline anything.
-- **Loop repeats only the current stage.** On (the default), 🔁 repeats the guide stage you're on. Off, it repeats the whole solve.
+- **Loop (🔁) in a guide repeats.** The current step, the current stage (the default, for example Middle layer), or the whole solve.
 - **Sound effects for turns and solves.** Turns the sounds on or off. **Volume** sets the loudness.
 - **Post ranked times to the leaderboard.** Ask each time, Always post, or Never post.
 

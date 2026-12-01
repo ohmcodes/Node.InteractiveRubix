@@ -89,8 +89,8 @@ updateSoundBtn();
 // Pieces that just moved get an outline in the accent color; Loop can repeat one stage.
 const applyLearnPrefs = (s) => {
   ctrl.view.setRecentStyle(s.recent, (ACCENTS[s.accent] || ACCENTS.ocean).color);
-  player.loopStage = s.loopStage;
-  loopBtn.title = loopBtn.ariaLabel = s.loopStage ? 'Loop the current stage' : 'Loop the whole solve';
+  player.loopScope = s.loopScope;
+  loopBtn.title = loopBtn.ariaLabel = { step: 'Loop the current step', stage: 'Loop the current stage', all: 'Loop the whole solve' }[s.loopScope] || 'Loop';
 };
 onSettings((s) => { applyLearnPrefs(s); setSound({ on: s.sound, vol: s.volume }); updateSoundBtn(); ctrl.view.setPalette(palette()); ctrl.speed = s.speed; player.gap = s.pause; speedInput.value = s.speed; speedLabel.textContent = s.speed + '×'; pauseSel.value = String(s.pause); updateThemeBtn(); });
 
@@ -101,7 +101,12 @@ updateThemeBtn();
 // ---------------------------------------------------------------- player bar
 const btn = (label, title, onclick, cls = 'btn icon') => h('button', { class: cls, title, 'aria-label': title, onclick }, label);
 const playBtn = btn('▶', 'Play / pause (Space)', () => player.toggle(), 'btn primary icon');
-const loopBtn = btn('🔁', 'Loop', () => { player.loop = !player.loop; loopBtn.classList.toggle('active', player.loop); });
+const loopBtn = btn('🔁', 'Loop', () => {
+  player.loop = !player.loop;
+  if (!player.loop) player.loopScope = getSettings().loopScope; // undo a step card's one-off "loop this step"
+  player.emit(); // the guide panel shows which step is looping
+});
+player.on(() => loopBtn.classList.toggle('active', player.loop));
 applyLearnPrefs(getSettings());
 const scrub = h('input', { type: 'range', min: 0, max: 0, value: 0, 'aria-label': 'Position in solve', oninput: () => player.goto(+scrub.value) });
 const countEl = h('span', { class: 'count' }, '0 / 0');

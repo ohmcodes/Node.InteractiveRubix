@@ -707,7 +707,7 @@ The game keeps the token in browser storage. On start it calls `GET /api/auth/me
 
 ### Users
 
-An itch.io user has `client_id` set to `itch:<id>` and `itch_id` set to the same id. The unique index on `itch_id` is partial, so guests (who have no `itch_id`) do not clash. The display name and avatar are updated on each sign-in.
+An itch.io user has `client_id` set to `itch:<id>` and `itch_id` set to the same id. The unique index on `itch_id` is partial, so guests (who have no `itch_id`) do not clash. The display name and avatar are updated on each sign-in. The avatar is itch's `cover_url`, hosted on `img.itch.zone`. That host is allowed in the CSP `img-src` (`routes/index.js`); without it the browser blocks the image. Only `https` URLs are stored. The `<img>` uses `referrerpolicy="no-referrer"` and swaps to the 👤 placeholder on error, so a removed or blocked avatar never shows a broken icon.
 
 Why the `itch:` prefix: `client_id` is already unique for guests. A prefix lets itch users share the same column without a second key. Every other table (solves, ratings, times) keys on the user id, so the rest of the code does not care how a user signed in.
 

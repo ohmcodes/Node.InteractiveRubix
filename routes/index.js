@@ -25,7 +25,7 @@ export function createApp({ config = defaults, db, serveStatic = true, fetchImpl
       'X-Frame-Options': 'SAMEORIGIN',
     });
     if (serveStatic) {
-      res.set('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self'");
+      res.set('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob: https://img.itch.zone; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self'");
     }
     next();
   });

@@ -39,7 +39,9 @@ export default {
       clear(who);
       if (a.type === 'itch') {
         who.append(
-          a.user.avatar ? h('img', { class: 'avatar', src: a.user.avatar, alt: '' }) : h('span', { class: 'avatar' }, '👤'),
+          a.user.avatar ? h('img', { class: 'avatar', src: a.user.avatar, alt: '', referrerpolicy: 'no-referrer',
+            // Any load failure (blocked, removed, offline) falls back to the placeholder.
+            onerror: (e) => e.target.replaceWith(h('span', { class: 'avatar' }, '👤')) }) : h('span', { class: 'avatar' }, '👤'),
           h('div', { class: 'grow' }, h('div', {}, h('b', {}, a.name)), h('div', { class: 'muted small' }, 'Signed in with itch.io')),
           h('button', { class: 'btn ghost small', onclick: async () => { await signOut(); toast('Signed out'); } }, 'Sign out'));
         return;

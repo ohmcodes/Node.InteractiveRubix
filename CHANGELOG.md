@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The itch.io avatar on the Leaderboard showed as a broken image: the Content-Security-Policy blocked `img.itch.zone`. It is now allowed, and the server keeps only `https` avatar URLs. If an avatar still fails to load, the 👤 placeholder shows instead.
+
 ### Changed
 
 - `Dockerfile` and `docker-compose.yaml` moved from `deploy/` to the repo root for git-deploy. The compose file now builds from `.` and reads the root `.env`, so `RUBIX_PORT` in `.env` works.

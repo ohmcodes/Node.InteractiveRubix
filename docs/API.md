@@ -8,6 +8,8 @@ Every response has these headers:
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - `X-Frame-Options: SAMEORIGIN`
 
+When the server also serves the built app, it adds a `Content-Security-Policy`. Images may load from the same origin, `data:`, `blob:` and `https://img.itch.zone` (itch.io avatars). Nothing else loads from another site.
+
 Errors use one shape:
 
 ```json

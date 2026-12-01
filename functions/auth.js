@@ -44,7 +44,7 @@ export function itchAuth({ clientId, publicUrl, fetchImpl = globalThis.fetch }) 
     const prof = await pr.json().catch(() => ({}));
     const u = prof.user;
     if (!pr.ok || !u || !u.id) throw new Error('Could not read your itch.io profile');
-    return { id: Number(u.id), username: String(u.username || ''), displayName: String(u.display_name || u.username || 'itch.io player'), avatar: String(u.cover_url || ''), url: String(u.url || '') };
+    return { id: Number(u.id), username: String(u.username || ''), displayName: String(u.display_name || u.username || 'itch.io player'), avatar: /^https:\/\//.test(String(u.cover_url || '')) ? String(u.cover_url) : '', url: String(u.url || '') };
   }
 
   return { enabled, redirectUri, start, finish };

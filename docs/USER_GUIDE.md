@@ -67,6 +67,7 @@ The first time you open the app, a "How to use the cube" card shows over the cub
 - **Keys.** U D L R F B turn a face. Shift turns it the other way. 2 gives a half turn. X Y Z turn the whole cube.
 - **Move pad.** Press ⌨ to show the pad for touch screens.
 - **Bigger cube.** Press ◧ in the top bar, or P, to hide the side panel. Press ▣ or P again, or pick a tab, to bring it back. The app remembers your choice.
+- **Full screen.** Press ⛶ in the top bar. Press it again or Esc to leave. On iPhone the button is hidden, because Safari can't make a page full screen; use Share → Add to Home Screen and open the app from there.
 
 While a guide plays, dragging only looks around. It does not turn a layer.
 

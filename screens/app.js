@@ -32,11 +32,31 @@ const themeBtn = h('button', { class: 'btn ghost icon', title: 'Toggle dark / li
 const soundBtn = h('button', { class: 'btn ghost icon', title: 'Sound on / off', 'aria-label': 'Sound on or off', onclick: () => setSettings({ sound: !getSettings().sound }) });
 // Hide the side panel for a bigger cube (P). Remembered between visits.
 const panelBtn = h('button', { class: 'btn ghost icon', title: 'Hide / show the panel (P)', 'aria-label': 'Hide or show the panel', onclick: () => togglePanel() });
+// Full screen for the whole app. No hotkey: F is a face turn, and F11 already
+// does this in the browser. Hidden where full screen isn't allowed (e.g. an
+// iframe without allowfullscreen).
+const fsEnabled = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+const fsBtn = h('button', { class: 'btn ghost icon', title: 'Full screen', 'aria-label': 'Full screen', 'aria-pressed': 'false', hidden: !fsEnabled, onclick: () => toggleFullscreen() }, '⛶');
+function toggleFullscreen() {
+  const d = document;
+  const on = d.fullscreenElement || d.webkitFullscreenElement;
+  const p = on ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
+    : (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen).call(d.documentElement);
+  Promise.resolve(p).catch(() => toast('Full screen is not available here', 'bad'));
+}
+for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) {
+  document.addEventListener(ev, () => {
+    const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    fsBtn.setAttribute('aria-pressed', String(on));
+    fsBtn.title = on ? 'Exit full screen (Esc)' : 'Full screen';
+  });
+}
 const top = h('header', { class: 'topbar' },
   h('div', { class: 'brand' }, h('img', { src: assetUrl('favicon.svg'), alt: '' }), h('span', {}, 'Rubix Interactive')),
   tabs,
   h('div', { class: 'top-actions' },
     panelBtn,
+    fsBtn,
     soundBtn,
     themeBtn,
     h('button', { class: 'btn ghost icon', title: 'Settings', 'aria-label': 'Settings', onclick: () => openSettings() }, '⚙'),

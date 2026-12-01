@@ -345,6 +345,8 @@ Files: `libs/ui/player.js`, `libs/ui/hotkeys.js`, `screens/app.js`.
 
 The key list shown in the help dialog is the `HOTKEYS` array in `libs/ui/hotkeys.js`. Keep it in step with the handler.
 
+Full screen (⛶, `screens/app.js`) uses the Fullscreen API on `document.documentElement`, with `webkit` prefixes for older Safari. It has no hotkey: F is a face turn, and F11 already does it. The button is hidden when `fullscreenEnabled` is false (iPhone Safari, or an iframe without `allowfullscreen`). For iPhone, `index.html` sets `apple-mobile-web-app-capable`, so Add to Home Screen opens without browser bars.
+
 ### The Learn check
 
 The Learn screen does not use `Player.userMoved`. It compares the full cube state after each user move with the list of expected states from the plan. A match moves the plan forward. A match with an earlier state moves it back ("Back on track"). Anything else shows "Off the plan".

@@ -17,6 +17,7 @@ This list describes what the app does today (version 0.4.0).
 - Six accent colors and four cube color schemes, including a color-blind friendly one.
 - Light, dark, or system theme.
 - Hide the side panel (◧ or P) to give the cube the whole screen.
+- Full screen button (⛶) in the top bar, on desktop and mobile. It is hidden where the browser can't do full screen (iPhone Safari: use Add to Home Screen instead).
 
 ## Controls help
 

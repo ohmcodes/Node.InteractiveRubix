@@ -4,6 +4,7 @@ import './styles.css';
 import { h, clear, toast } from '../libs/ui/dom.js';
 import { CubeController } from '../libs/ui/cubeController.js';
 import { Player } from '../libs/ui/player.js';
+import { loopIcon } from '../libs/ui/icons.js';
 import { apply as applyTheme, getSettings, setSettings, onSettings, palette, resolvedMode, ACCENTS } from '../libs/ui/theme.js';
 import { describeMove, parseMoves } from '../libs/cube/notation.js';
 import { solvedState, applyMoves } from '../libs/cube/cube.js';
@@ -90,7 +91,7 @@ updateSoundBtn();
 const applyLearnPrefs = (s) => {
   ctrl.view.setRecentStyle(s.recent, (ACCENTS[s.accent] || ACCENTS.ocean).color);
   player.loopScope = s.loopScope;
-  loopBtn.title = loopBtn.ariaLabel = { step: 'Loop the current step', stage: 'Loop the current stage', all: 'Loop the whole solve' }[s.loopScope] || 'Loop';
+  drawLoop();
 };
 onSettings((s) => { applyLearnPrefs(s); setSound({ on: s.sound, vol: s.volume }); updateSoundBtn(); ctrl.view.setPalette(palette()); ctrl.speed = s.speed; player.gap = s.pause; speedInput.value = s.speed; speedLabel.textContent = s.speed + '×'; pauseSel.value = String(s.pause); updateThemeBtn(); });
 
@@ -101,12 +102,32 @@ updateThemeBtn();
 // ---------------------------------------------------------------- player bar
 const btn = (label, title, onclick, cls = 'btn icon') => h('button', { class: cls, title, 'aria-label': title, onclick }, label);
 const playBtn = btn('▶', 'Play / pause (Space)', () => player.toggle(), 'btn primary icon');
+// Loop: the button turns it on/off; hovering it (or focusing it on touch) opens
+// a small menu of what it repeats, each with its own icon. The button shows the
+// icon of the mode in use, so you can tell at a glance what is looping.
+const LOOP_MODES = [
+  ['step', 'step', 'This step', 'Repeat just the step you are on'],
+  ['stage', 'stage', 'This stage', 'Repeat the stage you are on, e.g. Middle layer'],
+  ['all', 'all', 'Whole solve', 'Repeat everything from the start'],
+];
 const loopBtn = btn('🔁', 'Loop', () => {
   player.loop = !player.loop;
   if (!player.loop) player.loopScope = getSettings().loopScope; // undo a step card's one-off "loop this step"
   player.emit(); // the guide panel shows which step is looping
 });
-player.on(() => loopBtn.classList.toggle('active', player.loop));
+const loopItems = LOOP_MODES.map(([id, icon, name, tip]) => h('button', {
+  class: 'loop-item', role: 'menuitemradio', title: tip,
+  onclick: () => { setSettings({ loopScope: id }); player.loopScope = id; player.loop = true; player.emit(); loopBtn.focus(); },
+}, loopIcon(icon), h('span', {}, name)));
+const loopWrap = h('div', { class: 'loop-wrap' }, loopBtn, h('div', { class: 'loop-menu', role: 'menu', 'aria-label': 'What Loop repeats' }, h('div', { class: 'loop-head muted small' }, 'Loop repeats'), loopItems));
+function drawLoop() {
+  const m = LOOP_MODES.find((x) => x[0] === player.loopScope) || LOOP_MODES[1];
+  loopBtn.replaceChildren(loopIcon(m[1]));
+  loopBtn.title = loopBtn.ariaLabel = `Loop: ${m[2].toLowerCase()} (${player.loop ? 'on' : 'off'})`;
+  loopBtn.classList.toggle('active', player.loop);
+  loopItems.forEach((b, i) => { const on = LOOP_MODES[i][0] === m[0]; b.classList.toggle('active', on); b.setAttribute('aria-checked', String(on)); });
+}
+player.on(drawLoop);
 applyLearnPrefs(getSettings());
 const scrub = h('input', { type: 'range', min: 0, max: 0, value: 0, 'aria-label': 'Position in solve', oninput: () => player.goto(+scrub.value) });
 const countEl = h('span', { class: 'count' }, '0 / 0');
@@ -122,7 +143,7 @@ playerbar.append(
   playBtn,
   btn('⏭', 'Next move (→)', () => player.next()),
   btn('⏩', 'Play this step (↓)', () => player.nextStep()),
-  loopBtn,
+  loopWrap,
   h('div', { class: 'progress' }, scrub, countEl),
   h('label', { class: 'speed', title: 'How fast each turn animates ([ and ])' }, 'Turn', speedInput, speedLabel),
   h('label', { class: 'speed' }, 'Pause', pauseSel),

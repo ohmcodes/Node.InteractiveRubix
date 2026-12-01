@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Settings: "Outline the pieces that just moved". After each turn, that layer's pieces get an accent-colored outline and grooves. On by default.
 - Loop in a guide can repeat just the current step, the current stage (default, e.g. Middle layer) or the whole solve: Settings → "Loop (🔁) in a guide repeats".
+- Hover the Loop button (or tap it on a touch screen) to pick what it repeats: This step, This stage or Whole solve. Each has its own icon (1, stacked bars, ∞), and the button shows the icon of the mode in use.
 - 🔁 on each guide step: loops just that step, e.g. `(F U F' U') ×4`, over and over until you turn Loop off.
 
 ### Changed
@@ -20,6 +21,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Guide steps that repeat a short sequence, like `(R U R' U') ×5` in the beginner corners, now show the 4 moves once with a ×5 badge instead of all 20. Stepping with → loops the highlight through those 4 moves and shows "round 2 of 5", so there are only 4 moves to remember.
 
 ### Fixed
+
+- Player bar: the move counter ("0 / 0") no longer overlaps the Turn speed label on narrow screens.
 
 - Phones and small tablets: the side panel is always on screen. Before, the page had to be scrolled to reach it, and almost every touch landed on the cube instead. Now the cube sits on top with the panel below it in portrait, or side by side in landscape. The panel scrolls on its own.
 - Touch screens: swiping a sticker no longer also spins the view. A touch that starts on the cube only turns a layer, and a touch on the background only turns the view. Pinch to zoom no longer turns a layer when a finger lands on the cube.

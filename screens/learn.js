@@ -1,6 +1,7 @@
 // Learn: pick a method, get a step-by-step guide from the cube's current state,
 // then watch it or do it yourself while the app checks each move.
 import { h, clear, toast } from '../libs/ui/dom.js';
+import { loopIcon } from '../libs/ui/icons.js';
 import { requestPlan } from '../libs/ui/solverClient.js';
 import { METHODS } from '../libs/solver/guide.js';
 import { describeMove, formatMoves, parseMoves } from '../libs/cube/notation.js';
@@ -56,7 +57,7 @@ export function renderStages(container, steps, stages, player, { onPick } = {}) 
       const loopBtn = onPick ? null : h('button', {
         class: 'btn ghost small step-loop', title: 'Loop this step', 'aria-label': 'Loop this step',
         onclick: (e) => { e.stopPropagation(); player.loopStep(idx); },
-      }, '🔁');
+      }, loopIcon('step'));
       const el = h('div', { class: 'step', onclick: () => (onPick ? onPick(idx) : player.gotoStep(idx)) },
         h('div', { class: 'title' }, h('span', {}, st.title), h('span', { class: 'row', style: { gap: '6px', alignItems: 'center' } }, loopBtn, h('span', { class: 'muted small' }, count))),
         st.note ? h('div', { class: 'note' }, st.note) : null, chips, words);

@@ -354,7 +354,7 @@ The bar under the cube controls any guide, algorithm, or solve:
 | ▶ / ❚❚ | Play or pause | Space |
 | ⏭ | Next move | → |
 | ⏩ | Play the rest of this step | ↓ |
-| 🔁 | Loop | |
+| 🔁 | Loop. Hover it to pick This step, This stage or Whole solve. | |
 | Turn | How fast each turn animates, 0.25x to 3x | [ and ] |
 | Pause | Wait between moves while playing, none to 2 s | |
 | ⌖ | Reset the view | V |
@@ -386,7 +386,7 @@ Open Settings with the gear icon at the top right.
 - **Your display name.** Used for community solves and the leaderboard.
 - **Highlight the layer for the next move.** Turns the hint highlight on or off.
 - **Outline the pieces that just moved.** After each turn, the pieces of that layer get an outline and colored grooves in your accent color, so you can see what moved. Turning the whole cube (x y z) doesn't outline anything.
-- **Loop (🔁) in a guide repeats.** The current step, the current stage (the default, for example Middle layer), or the whole solve.
+- **Loop (🔁) in a guide repeats.** The current step, the current stage (the default, for example Middle layer), or the whole solve. You can also pick this by hovering the Loop button in the player bar (tap it on a touch screen): **This step** (loop with a 1), **This stage** (loop with stacked bars) or **Whole solve** (loop with ∞). Picking one turns Loop on. The button shows the icon of the mode in use.
 - **Sound effects for turns and solves.** Turns the sounds on or off. **Volume** sets the loudness.
 - **Post ranked times to the leaderboard.** Ask each time, Always post, or Never post.
 

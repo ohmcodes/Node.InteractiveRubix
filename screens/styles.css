@@ -111,7 +111,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 /* player bar */
 .playerbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--border); background: var(--bg-elev); flex-wrap: wrap; }
 .playerbar .progress { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; }
-.playerbar input[type=range] { flex: 1; accent-color: var(--accent); }
+.playerbar input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
 .playerbar .count { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); white-space: nowrap; }
 .speed { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-left: 8px; }
 .speed input { width: 90px; accent-color: var(--accent); }
@@ -277,6 +277,26 @@ dialog .dlg-body { padding: 16px; display: flex; flex-direction: column; gap: 14
 .ranked-clock { font-variant-numeric: tabular-nums; }
 
 /* 🔁 on a guide step: loop just that step */
-.step-loop { padding: 0 6px; line-height: 1.6; font-size: 12px; opacity: .55; }
+.step-loop { padding: 1px 4px; line-height: 0; opacity: .55; }
+.step-loop svg { width: 16px; height: 16px; }
 .step:hover .step-loop, .step.current .step-loop, .step-loop.active { opacity: 1; }
 .step-loop.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Loop button + its hover menu (step / stage / whole solve) */
+.loop-wrap { position: relative; display: inline-flex; }
+.loop-menu {
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  /* padding-bottom bridges the gap so moving the mouse up keeps the menu open */
+  padding: 6px 6px 10px; margin: 0; background: transparent;
+  display: none; z-index: 30;
+}
+.loop-menu::before { content: ''; position: absolute; inset: 0 0 4px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); z-index: -1; }
+.loop-wrap:hover .loop-menu, .loop-wrap:focus-within .loop-menu { display: grid; gap: 2px; min-width: 160px; }
+.loop-head { padding: 2px 8px 4px; }
+.loop-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; white-space: nowrap; }
+.loop-item:hover { background: var(--bg-sunk); }
+.loop-item.active { background: var(--accent-soft); color: var(--accent-text); }
+.loop-svg { display: inline-flex; line-height: 0; }
+.loop-item .loop-svg svg { width: 26px; height: 26px; }
+.loop-item { font-weight: 600; }
+.loop-wrap > .btn { display: inline-flex; align-items: center; justify-content: center; }

@@ -2,6 +2,10 @@
 
 Rubix Interactive is a web app that teaches you to solve a 3x3 Rubik's cube.
 
+**[▶ Play the demo on itch.io](https://ohmcodes.itch.io/interactive-rubix)**
+
+![Learn: a step-by-step guide next to the 3D cube](itch/media/out/screenshot-1-learn.png)
+
 You get a 3D cube that you can turn with the mouse or keyboard. You can pick a solving method and follow a step-by-step guide from any scrambled state. You can also enter your real cube and get a guide from it. The app has an algorithm library. You can build your own solve one named segment at a time, and people can share their solves and single algorithms and rate each other's posts.
 
 ## Features
@@ -22,6 +26,19 @@ You get a 3D cube that you can turn with the mouse or keyboard. You can pick a s
 - Keyboard shortcuts for every move
 
 See [FEATURES.md](FEATURES.md) for the full list.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Free play with timer](itch/media/out/screenshot-2-freeplay.png) | ![My Cube: enter your real cube](itch/media/out/screenshot-3-mycube.png) |
+| Free play with timer | My Cube: enter your real cube |
+| ![Algorithm library](itch/media/out/screenshot-4-algorithms.png) | ![Community solves](itch/media/out/screenshot-5-community.png) |
+| Algorithm library | Community solves |
+| ![Build your own solve](itch/media/out/screenshot-6-build.png) | ![Leaderboard](itch/media/out/screenshot-7-leaderboard.png) |
+| Build your own solve | Leaderboard |
+
+![Guided learning in action](itch/media/out/gif-1-guided-learning.gif)
 
 ## Requirements
 

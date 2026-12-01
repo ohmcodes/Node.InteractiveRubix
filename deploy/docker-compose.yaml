@@ -13,7 +13,7 @@ services:
       - path: ../.env
         required: false
     environment:
-      PORT: 3000
+      PORT: 3017
       DB_PATH: /app/data/rubix.db
       # Lets the itch.io build call this server. Override in .env if needed.
       CORS_ORIGINS: ${CORS_ORIGINS:-https://*.itch.zone}
@@ -21,7 +21,7 @@ services:
       ITCH_CLIENT_ID: ${ITCH_CLIENT_ID:-}
       PUBLIC_URL: ${PUBLIC_URL:-https://irubix.ohmcodes.com}
     ports:
-      - "${RUBIX_PORT:-3000}:3000"
+      - "${RUBIX_PORT:-3017}:3017"
     volumes:
       - rubixinteractive_data:/app/data
     restart: unless-stopped

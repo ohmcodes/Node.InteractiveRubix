@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Hide the side panel for a bigger cube: the ◧ button in the top bar, or the P key. The app remembers the choice, and picking a tab shows the panel again.
 - README: link to the playable demo on itch.io, screenshots and a feature GIF.
 
+- Settings: "Outline the pieces that just moved". After each turn, that layer's pieces get an accent-colored outline and grooves. On by default.
+- Settings: "Loop repeats only the current stage". With 🔁 on, a guide repeats the stage you're on (e.g. Middle layer) instead of the whole solve. On by default.
+
 ### Changed
 
 - Guide steps that repeat a short sequence, like `(R U R' U') ×5` in the beginner corners, now show the 4 moves once with a ×5 badge instead of all 20. Stepping with → loops the highlight through those 4 moves and shows "round 2 of 5", so there are only 4 moves to remember.

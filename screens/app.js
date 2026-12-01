@@ -4,7 +4,7 @@ import './styles.css';
 import { h, clear, toast } from '../libs/ui/dom.js';
 import { CubeController } from '../libs/ui/cubeController.js';
 import { Player } from '../libs/ui/player.js';
-import { apply as applyTheme, getSettings, setSettings, onSettings, palette, resolvedMode } from '../libs/ui/theme.js';
+import { apply as applyTheme, getSettings, setSettings, onSettings, palette, resolvedMode, ACCENTS } from '../libs/ui/theme.js';
 import { describeMove, parseMoves } from '../libs/cube/notation.js';
 import { solvedState, applyMoves } from '../libs/cube/cube.js';
 import { bindHotkeys } from '../libs/ui/hotkeys.js';
@@ -86,7 +86,13 @@ initSound();
 setSound({ on: getSettings().sound, vol: getSettings().volume });
 const updateSoundBtn = () => { soundBtn.textContent = getSettings().sound ? '🔊' : '🔇'; };
 updateSoundBtn();
-onSettings((s) => { setSound({ on: s.sound, vol: s.volume }); updateSoundBtn(); ctrl.view.setPalette(palette()); ctrl.speed = s.speed; player.gap = s.pause; speedInput.value = s.speed; speedLabel.textContent = s.speed + '×'; pauseSel.value = String(s.pause); updateThemeBtn(); });
+// Pieces that just moved get an outline in the accent color; Loop can repeat one stage.
+const applyLearnPrefs = (s) => {
+  ctrl.view.setRecentStyle(s.recent, (ACCENTS[s.accent] || ACCENTS.ocean).color);
+  player.loopStage = s.loopStage;
+  loopBtn.title = loopBtn.ariaLabel = s.loopStage ? 'Loop the current stage' : 'Loop the whole solve';
+};
+onSettings((s) => { applyLearnPrefs(s); setSound({ on: s.sound, vol: s.volume }); updateSoundBtn(); ctrl.view.setPalette(palette()); ctrl.speed = s.speed; player.gap = s.pause; speedInput.value = s.speed; speedLabel.textContent = s.speed + '×'; pauseSel.value = String(s.pause); updateThemeBtn(); });
 
 function toggleTheme() { setSettings({ mode: resolvedMode() === 'dark' ? 'light' : 'dark' }); }
 function updateThemeBtn() { themeBtn.textContent = resolvedMode() === 'dark' ? '☀' : '☾'; }
@@ -96,6 +102,7 @@ updateThemeBtn();
 const btn = (label, title, onclick, cls = 'btn icon') => h('button', { class: cls, title, 'aria-label': title, onclick }, label);
 const playBtn = btn('▶', 'Play / pause (Space)', () => player.toggle(), 'btn primary icon');
 const loopBtn = btn('🔁', 'Loop', () => { player.loop = !player.loop; loopBtn.classList.toggle('active', player.loop); });
+applyLearnPrefs(getSettings());
 const scrub = h('input', { type: 'range', min: 0, max: 0, value: 0, 'aria-label': 'Position in solve', oninput: () => player.goto(+scrub.value) });
 const countEl = h('span', { class: 'count' }, '0 / 0');
 const speedInput = h('input', { type: 'range', min: 0.25, max: 3, step: 0.25, value: getSettings().speed, 'aria-label': 'Speed', oninput: () => setSettings({ speed: +speedInput.value }) });

@@ -299,6 +299,10 @@ An earlier version turned `controls.enabled` off and on instead. On touch screen
 - **Trackball, not orbit.** `OrbitControls` keeps the camera's "up" fixed and stops at the poles, so you can never turn the bottom (white) face to the top. `TrackballControls` turns freely about any axis. Its `keys` list is emptied because it would otherwise read A/S/D from the window, and D and S are cube hotkeys. `handleResize()` runs in `resize()` because trackball caches the canvas rect. `resetCamera()` also resets `camera.up`, since trackball changes it.
 - **Lights ride with the camera.** The key and fill lights are children of the camera (and the camera is added to the scene so they render). With fixed world lights, whatever face you turned toward you could be in shadow; the bottom face was. An ambient and a light hemisphere fill keep side faces readable.
 
+### Recently moved pieces
+
+`animateMove` passes the turned layer's cubies to `markRecent`: they swap to `recentBodyMat` (accent-tinted, seen in the grooves) and show an `EdgesGeometry` outline that is a child of the cubie, so it turns with it. It stays until the next turn. This is separate from the sticker `emissive` used by hints, so the two never undo each other. `setState` clears it (a jump is not a turn), and x/y/z rotations clear it (every piece moved). `setRecentStyle(on, color)` is driven by the `recent` setting and the accent.
+
 ### Pick and highlight
 
 `pick(x, y)` raycasts against the sticker meshes only and returns the facelet index. The hint highlight sets an emissive color on the stickers of the next layer.
@@ -323,7 +327,7 @@ Files: `libs/ui/player.js`, `libs/ui/hotkeys.js`, `screens/app.js`.
 `Player` plays a list of steps on the cube. It is used by guides, algorithm previews, and community solves. It keeps a flat list of `{tok, step}` and an index.
 
 - `load` sets the start state and the move list.
-- `play` runs moves one at a time through the controller. With loop on, it waits, then goes back to the start.
+- `play` runs moves one at a time through the controller. With loop on, it waits, then goes back to the start of `loopRange()`. With `loopStage` on (a setting), that range is the current guide stage: Learn tags each step with `stage` when it loads the player. Steps without `stage` (algorithm previews, community solves) loop as a whole. The range is fixed when play starts, so a learner who started in Middle layer keeps seeing Middle layer.
 - `states[i]` is the cube before move `i`, built once in `load`. `offPlan` compares the controller's resting state with `states[index]`. `play`, `next`, `prev` and `nextStep` call `resync()` first, which snaps the cube back to `states[index]`; the play loop also stops if the state drifts between moves. Without this, a hand turn during playback let the guide run on from the wrong cube and still show "Done".
 - The app sets `ctrl.lockTurns = () => player.playing`, so sticker drags turn the view during playback. Move keys, the move pad and undo call `player.pause()` first.
 - `gap` (ms, from the `pause` setting) is a wait between moves during `play` and `nextStep`. Single steps (← →) don't wait. Turn speed alone can't make playback easy to follow: even a slow turn followed at once by the next one reads as one blur, so the pause is a separate setting.

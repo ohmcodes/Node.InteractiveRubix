@@ -319,7 +319,7 @@ The Community tab shows solves that other people shared.
 On an open solve:
 
 - **Play** plays it from the scramble.
-- **Loop** repeats it.
+- **Loop** repeats it. In a guide, Loop repeats only the stage you're on (for example Middle layer), so you can watch it again and again while you learn it. Turn this off in Settings to loop the whole solve.
 - The player bar has play, pause, step, back, a progress bar, and a speed slider.
 - **Link** copies a link to this solve.
 - Click a star to rate it from one to five. Rating again changes your rating.
@@ -383,6 +383,8 @@ Open Settings with the gear icon at the top right.
 - **Cube colors.** Standard, Bright, Pastel, or Color-blind friendly.
 - **Your display name.** Used for community solves and the leaderboard.
 - **Highlight the layer for the next move.** Turns the hint highlight on or off.
+- **Outline the pieces that just moved.** After each turn, the pieces of that layer get an outline and colored grooves in your accent color, so you can see what moved. Turning the whole cube (x y z) doesn't outline anything.
+- **Loop repeats only the current stage.** On (the default), 🔁 repeats the guide stage you're on. Off, it repeats the whole solve.
 - **Sound effects for turns and solves.** Turns the sounds on or off. **Volume** sets the loudness.
 - **Post ranked times to the leaderboard.** Ask each time, Always post, or Never post.
 

@@ -11,6 +11,8 @@ This list describes what the app does today (version 0.4.0).
 - Turn faces, slices, wide layers, and whole-cube rotations from the keyboard or the move pad.
 - Undo and redo your own moves (Ctrl+Z, Ctrl+Y).
 - Highlight the layer for the next move (can be turned off in Settings).
+- Outline the pieces that just moved, in the accent color (Settings, on by default).
+- Loop (🔁) repeats just the current guide stage, e.g. Middle layer, to learn it (Settings; off loops the whole solve).
 - Six accent colors and four cube color schemes, including a color-blind friendly one.
 - Light, dark, or system theme.
 - Hide the side panel (◧ or P) to give the cube the whole screen.

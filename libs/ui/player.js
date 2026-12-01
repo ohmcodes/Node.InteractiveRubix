@@ -11,6 +11,7 @@ export class Player {
     this.index = 0;
     this.playing = false;
     this.loop = false;
+    this.loopStage = true; // Loop repeats the current stage (steps carry .stage), not the whole solve
     this.gap = 300; // pause between moves while playing (ms), set from settings
     this.start = null;
     this.listeners = new Set();
@@ -53,25 +54,39 @@ export class Player {
     if (this.loaded && !statesEqual(this.ctrl.state, this.states[this.index])) this.ctrl.setState(this.states[this.index], { keepHistory: true });
   }
 
+  /** [from, to) move indexes Loop repeats: the current stage, or everything. */
+  loopRange() {
+    const n = this.moves.length;
+    const stageAt = (i) => this.steps[this.moves[i].step]?.stage;
+    const at = Math.min(this.index, n - 1);
+    if (!this.loopStage || at < 0 || stageAt(at) === undefined) return [0, n];
+    const s = stageAt(at);
+    let a = at, b = at;
+    while (a > 0 && stageAt(a - 1) === s) a--;
+    while (b < n && stageAt(b) === s) b++;
+    return [a, b];
+  }
+
   stop() { this.playing = false; this.partial = 0; this.token++; }
 
   async play() {
     if (!this.loaded || this.playing) return;
-    if (this.done) this.goto(0);
+    if (this.done) this.goto(this.loop ? this.loopRange()[0] : 0);
     await this.ctrl.whenIdle();
     if (this.playing) return;
     this.resync();
     this.playing = true;
     const my = ++this.token;
+    const [from, to] = this.loopRange();
     this.emit();
     while (this.playing && my === this.token) {
-      if (this.done) {
+      if (this.done || (this.loop && this.index >= to)) {
         if (!this.loop) break;
         await wait(900);
         if (my !== this.token) return;
         // Not goto(): that would stop() this very loop.
-        this.index = 0;
-        this.ctrl.setState(this.start);
+        this.index = from;
+        this.ctrl.setState(this.states[from]);
         this.emit();
         await wait(400);
         continue;

@@ -37,6 +37,8 @@ export function openSettings() {
   const hints = h('input', { type: 'checkbox', checked: s.hints, onchange: () => setSettings({ hints: hints.checked }) });
   const ranked = h('select', { onchange: () => setSettings({ rankedPost: ranked.value }) },
     [['ask', 'Ask each time'], ['always', 'Always post'], ['never', 'Never post']].map(([v, n]) => h('option', { value: v, selected: (s.rankedPost || 'ask') === v }, n)));
+  const recent = h('input', { type: 'checkbox', checked: s.recent, onchange: () => setSettings({ recent: recent.checked }) });
+  const loopStage = h('input', { type: 'checkbox', checked: s.loopStage, onchange: () => setSettings({ loopStage: loopStage.checked }) });
   const sound = h('input', { type: 'checkbox', checked: s.sound, onchange: () => setSettings({ sound: sound.checked }) });
   const volOut = h('span', { class: 'muted small' }, Math.round(s.volume * 100) + '%');
   const vol = h('input', { type: 'range', style: { width: '100%' }, min: 0, max: 1, step: 0.05, value: s.volume, oninput: () => { setSettings({ volume: +vol.value }); volOut.textContent = Math.round(vol.value * 100) + '%'; } });
@@ -53,6 +55,8 @@ export function openSettings() {
     h('label', { class: 'field' }, h('span', {}, 'Turn speed (lower is slower)'), h('div', { class: 'row' }, h('div', { class: 'grow' }, speed), speedOut)),
     h('label', { class: 'field' }, h('span', {}, 'Pause between moves when playing'), h('div', { class: 'row' }, h('div', { class: 'grow' }, pause), pauseOut)),
     h('label', { class: 'row' }, hints, 'Highlight the layer for the next move'),
+    h('label', { class: 'row' }, recent, 'Outline the pieces that just moved'),
+    h('label', { class: 'row' }, loopStage, 'Loop (🔁) repeats only the current stage of a guide, not the whole solve'),
     h('label', { class: 'row' }, sound, 'Sound effects for turns and solves'),
     h('label', { class: 'field' }, h('span', {}, 'Volume'), h('div', { class: 'row' }, h('div', { class: 'grow' }, vol), volOut)),
   ]);

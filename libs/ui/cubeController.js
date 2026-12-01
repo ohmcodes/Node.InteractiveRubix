@@ -41,6 +41,7 @@ export class CubeController {
       else if (q.source === 'undo' && this.redoStack.length) this.undoStack.push(this.redoStack.pop());
     }
     this.view.cancelAnim();
+    this.view.clearRecent(); // a jump, not a turn: no piece "just moved"
     for (const q of dropped) q.resolve();
     this.state = Uint8Array.from(state);
     if (!keepHistory) { this.undoStack = []; this.redoStack = []; }

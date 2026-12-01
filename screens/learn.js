@@ -175,7 +175,8 @@ export default {
         // Ignore replies for a tab we left or a request that was replaced.
         if (disposed || my !== reqId) return;
         plan = result;
-        const steps = plan.stages.flatMap((st) => st.steps);
+        // .stage lets Loop repeat just the stage you're on (Settings).
+        const steps = plan.stages.flatMap((st, si) => st.steps.map((s) => ({ ...s, stage: si })));
         player.load({ start, steps, title: METHOD_OPTIONS[method] });
         expected = [start];
         for (const m of player.moves) expected.push(applyMove(expected[expected.length - 1], m.tok));

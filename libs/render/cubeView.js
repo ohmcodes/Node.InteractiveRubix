@@ -53,9 +53,16 @@ export class CubeView {
     this.stickers = new Array(54);
     const body = new RoundedBoxGeometry(0.97, 0.97, 0.97, 3, 0.09);
     this.bodyMat = new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: 0.55 });
+    // "Recently moved" look: the pieces of the last turned layer get an
+    // accent-tinted body (shows in the grooves) and an accent outline.
+    this.recentOn = false; this.recent = [];
+    this.recentBodyMat = new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: 0.55, emissive: 0x000000 });
+    this.recentLineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 });
+    const outline = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.0, 1.0, 1.0));
     for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
       if (!x && !y && !z) continue;
       const m = new THREE.Mesh(body, this.bodyMat);
+      const line = new THREE.LineSegments(outline, this.recentLineMat); line.visible = false; m.add(line); m.userData.outline = line;
       m.position.set(x, y, z); m.userData.grid = [x, y, z];
       this.root.add(m); this.cubies.set(`${x},${y},${z}`, m);
     }
@@ -108,6 +115,29 @@ export class CubeView {
     this.stickers.forEach((s, i) => s.material.emissive.set(set.has(i) ? 0x333333 : 0x000000));
   }
 
+  /** Show the pieces a turn moved (on/off, and the accent color). */
+  setRecentStyle(on, color) {
+    this.recentOn = on;
+    if (color) {
+      this.recentLineMat.color.set(color);
+      this.recentBodyMat.color.set(color).multiplyScalar(0.55);
+      this.recentBodyMat.emissive.set(color).multiplyScalar(0.25);
+    }
+    if (!on) this.clearRecent();
+  }
+
+  clearRecent() {
+    for (const c of this.recent) { c.material = this.bodyMat; c.userData.outline.visible = false; }
+    this.recent = [];
+  }
+
+  markRecent(cubies) {
+    this.clearRecent();
+    if (!this.recentOn) return;
+    this.recent = cubies;
+    for (const c of cubies) { c.material = this.recentBodyMat; c.userData.outline.visible = true; }
+  }
+
   /** Facelets on the layer(s) a move turns (for hints). */
   layerFacelets(moveName) {
     const m = getMove(moveName);
@@ -123,8 +153,11 @@ export class CubeView {
     const m = getMove(moveName);
     const a = AXES.indexOf(m.axis);
     const angle = (m.q === 3 ? -1 : m.q) * Math.PI / 2;
+    const layer = [...this.cubies.values()].filter((c) => m.layers.includes(c.userData.grid[a]));
+    // Whole-cube turns (x y z) move every piece: nothing to point out.
+    if (m.layers.length < 3) this.markRecent(layer); else this.clearRecent();
     if (duration <= 0) { this.setColors(after); return Promise.resolve(); }
-    for (const c of this.cubies.values()) if (m.layers.includes(c.userData.grid[a])) this.pivot.attach(c);
+    for (const c of layer) this.pivot.attach(c);
     return new Promise((resolve) => {
       this.anim = { axis: AXIS_VEC[m.axis], angle, start: performance.now(), duration: m.q === 2 ? duration * 1.4 : duration, after, resolve };
     });
